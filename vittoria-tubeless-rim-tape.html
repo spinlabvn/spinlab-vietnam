@@ -686,7 +686,7 @@ body{background-color:#FFFBF4;background-image:url("data:image/svg+xml,%3Csvg xm
         <h1>Băng keo vành tubeless</h1>
         <p class="tagline">Bịt kín lòng vành để lên tubeless</p>
         <fieldset class="sizes"><legend>Bản rộng x chiều dài <span class="size-meta" aria-live="polite">Mã <span id="sz-sku">1AA00549</span></span></legend><div class="size-opts" id="size-opts"><label><input type="radio" name="size" value="23mm x 9m" data-sku="1AA00549" checked><span>23mm x 9m</span></label><label><input type="radio" name="size" value="25mm x 9m" data-sku="1AA00550"><span>25mm x 9m</span></label><label><input type="radio" name="size" value="27mm x 9m" data-sku="1AA00551"><span>27mm x 9m</span></label><label><input type="radio" name="size" value="29mm x 9m" data-sku="1AA00552"><span>29mm x 9m</span></label><label><input type="radio" name="size" value="32mm x 66m" data-sku="1AA00561"><span>32mm x 66m</span></label></div></fieldset>
-        <div class="price-row"><span class="label">Giá bán lẻ</span><span class="p-price big">Từ 620.000₫</span></div>
+        <div class="price-row"><span class="label">Giá bán lẻ</span><span class="p-price big">Từ 515.000₫</span></div>
         <div class="buy-ctas">
           <a class="btn btn-zalo outline" href="https://zalo.me/0399337533" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="" width="22" height="22">Chat Zalo</a>
           <a class="btn btn-yellow" href="tel:0399337533">Gọi 0399 337 533</a>
@@ -826,7 +826,7 @@ body{background-color:#FFFBF4;background-image:url("data:image/svg+xml,%3Csvg xm
 })();
 // Vittoria retail price: follows the selected SKU
 (() => {
-  const P = {"1AA00549": "620.000₫", "1AA00550": "620.000₫", "1AA00551": "620.000₫", "1AA00552": "620.000₫", "1AA00561": "2.100.000₫"}, el = document.querySelector('.p-price.big'), code = document.getElementById('sz-sku');
+  const P = {"1AA00549": "515.000₫", "1AA00550": "515.000₫", "1AA00551": "515.000₫", "1AA00552": "515.000₫", "1AA00561": "2.100.000₫"}, el = document.querySelector('.p-price.big'), code = document.getElementById('sz-sku');
   if (!el || !code) return;
   const upd = () => { const p = P[(code.textContent || '').trim()]; if (p) el.textContent = p; };
   new MutationObserver(upd).observe(code, {childList: true, characterData: true, subtree: true});
