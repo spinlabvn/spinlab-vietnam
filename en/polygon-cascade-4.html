@@ -489,6 +489,9 @@ body.cmp-open .msg-fab{bottom:164px}
 .geo-note{font-size:13px;color:var(--muted);margin:10px 0 0}
 .geo-img{margin:20px 0 0;max-width:720px}
 .geo-img img{width:100%;mix-blend-mode:multiply}
+/* VAT note */
+.price-row{flex-wrap:wrap}
+.price-row .vat{font-size:12px;color:var(--muted)}
 /* Card hover image */
 .p-img>img{transition:opacity .3s}
 .p-img>img.alt{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:12px;box-sizing:border-box;opacity:0;pointer-events:none}
@@ -688,7 +691,7 @@ body{background-color:#FFFBF4;background-image:url("data:image/svg+xml,%3Csvg xm
           <div class="size-opts"><label><input type="radio" name="color" value="green-latte-us" checked><span>Green Latte</span></label><label><input type="radio" name="color" value="charcoal"><span>Charcoal</span></label></div></fieldset>
         <fieldset class="sizes"><legend>Size <span class="size-meta" aria-live="polite">Code <span id="sz-sku"></span></span></legend>
           <div class="size-opts"><label><input type="radio" name="size" value="27-5-xtra-small-us" data-col="0" checked><span>XS (27.5″)</span></label><label><input type="radio" name="size" value="29-small-us" data-col="1"><span>S (29″)</span></label><label><input type="radio" name="size" value="29-medium-us" data-col="2"><span>M (29″)</span></label><label><input type="radio" name="size" value="29-large-us" data-col="3"><span>L (29″)</span></label><label><input type="radio" name="size" value="29-xtra-large-us" data-col="4"><span>XL (29″)</span></label></div><p class="hint"><a href="#kich-thuoc">See the frame geometry chart to choose your size</a></p></fieldset>
-        <div class="price-row"><span class="label">Retail price</span><span class="p-price big">12.500.000₫</span></div>
+        <div class="price-row"><span class="label">Retail price</span><span class="p-price big">12.500.000₫</span><small class="vat">(VAT included)</small></div>
         <div class="buy-ctas">
           <a class="btn btn-zalo outline" href="https://zalo.me/0399337533" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="" width="22" height="22">Chat Zalo</a>
           <a class="btn btn-yellow" href="tel:0399337533">Call 0399 337 533</a>

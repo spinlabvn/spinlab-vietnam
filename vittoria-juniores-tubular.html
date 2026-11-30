@@ -493,6 +493,9 @@ body.cmp-open .msg-fab{bottom:164px}
 .spec-table td,.spec-table th{white-space:nowrap}
 .spec-table td:nth-child(5){font-variant-numeric:tabular-nums;font-weight:600}
 .spec-table tr.on{background:#FFF7D6}
+/* VAT note */
+.price-row{flex-wrap:wrap}
+.price-row .vat{font-size:12px;color:var(--muted)}
 /* Card hover image */
 .p-img>img{transition:opacity .3s}
 .p-img>img.alt{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:12px;box-sizing:border-box;opacity:0;pointer-events:none}
@@ -689,7 +692,7 @@ body{background-color:#FFFBF4;background-image:url("data:image/svg+xml,%3Csvg xm
         <p class="ver-desc" id="ver-desc"><b>Lốp ống 24&quot;</b> — Cỡ 21-24, thành lốp màu da (Para); hợp chất 1C, thân lốp cotton 220 TPI.</p>
         <fieldset class="opt-group"><legend>Màu <span class="size-meta" id="color-name"></span></legend><div class="size-opts" id="color-opts"></div></fieldset>
         <fieldset class="sizes"><legend>Kích thước <span class="size-meta" aria-live="polite">Mã <span id="sz-sku">—</span></span></legend><div class="size-opts" id="size-opts"></div></fieldset>
-        <div class="price-row"><span class="label">Giá bán lẻ</span><span class="p-price big">880.000₫</span></div>
+        <div class="price-row"><span class="label">Giá bán lẻ</span><span class="p-price big">880.000₫</span><small class="vat">(Giá đã bao gồm VAT)</small></div>
         <div class="buy-ctas">
           <a class="btn btn-zalo outline" href="https://zalo.me/0399337533" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="" width="22" height="22">Chat Zalo</a>
           <a class="btn btn-yellow" href="tel:0399337533">Gọi 0399 337 533</a>
@@ -851,7 +854,8 @@ body{background-color:#FFFBF4;background-image:url("data:image/svg+xml,%3Csvg xm
 (() => {
   const P = {"1111J40921411TG": "880.000₫"}, el = document.querySelector('.p-price.big'), code = document.getElementById('sz-sku');
   if (!el || !code) return;
-  const upd = () => { const p = P[(code.textContent || '').trim()]; if (p) el.textContent = p; };
+  const vat = el.parentNode.querySelector('.vat');
+  const upd = () => { const p = P[(code.textContent || '').trim()]; if (p) { el.textContent = p; if (vat) vat.hidden = p === 'Liên hệ'; } };
   new MutationObserver(upd).observe(code, {childList: true, characterData: true, subtree: true});
   upd();
 })();

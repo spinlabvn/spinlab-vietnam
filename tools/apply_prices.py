@@ -24,7 +24,8 @@ JS = '''// Vittoria retail price: follows the selected SKU
 (() => {
   const P = %s, el = document.querySelector('.p-price.big'), code = document.getElementById('sz-sku');
   if (!el || !code) return;
-  const upd = () => { const p = P[(code.textContent || '').trim()]; if (p) el.textContent = p; };
+  const vat = el.parentNode.querySelector('.vat');
+  const upd = () => { const p = P[(code.textContent || '').trim()]; if (p) { el.textContent = p; if (vat) vat.hidden = p === 'Liên hệ'; } };
   new MutationObserver(upd).observe(code, {childList: true, characterData: true, subtree: true});
   upd();
 })();
@@ -87,4 +88,22 @@ for f in pages:
     if t != s:
         W(f, t)
         n += 1
+# Product pages: a small "(Giá đã bao gồm VAT)" after the retail price (not when it shows "Liên hệ")
+VAT = '<small class="vat">(Giá đã bao gồm VAT)</small>'
+VAT_CSS = '''/* VAT note */
+.price-row{flex-wrap:wrap}
+.price-row .vat{font-size:12px;color:var(--muted)}
+'''
+VAT_CSS_RX = re.compile(r'/\* VAT note \*/\n(?:\.price-row[^\n]*\n)+')
+PRICE_BIG = re.compile(r'(<span class="p-price big">([^<]*)</span>)(?:<small class="vat">[^<]*</small>)?')
+for f in pages:
+    s = R(f)
+    t = VAT_CSS_RX.sub('', s)
+    if '<span class="p-price big">' in t:
+        t = PRICE_BIG.sub(lambda m: m.group(1) + ('' if m.group(2).strip() in ('', 'Liên hệ') else VAT), t, 1)
+        if VAT in t:
+            t = t.replace('</style>', VAT_CSS + '</style>', 1)
+    if t != s:
+        W(f, t)
+
 print(('' if SHOW else 'GIÁ ĐANG ẨN (Liên hệ) — ') + f'{len(labels)} trang sản phẩm có giá; cập nhật thẻ giá trên {n} trang')
