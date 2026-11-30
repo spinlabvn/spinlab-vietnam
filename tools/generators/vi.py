@@ -429,17 +429,17 @@ HEIST_FEAT = [('Hình học thoải mái', 'Khung nhôm ALX nhẹ, tư thế ng�
               ('Lốp 700x45c lăn nhanh', 'Lốp bản lớn bám tốt: nhanh như xe road trên đường nhựa, chắc chắn như xe địa hình khi rẽ vào đường đất.')]
 HEIST_SIB = 'Heist 7 · Heist 5 · Heist 2'
 VI['heist-2'] = dict(file='polygon-heist-2', cat='city', series='Heist', siblings=HEIST_SIB,
-   chips=['Mới MY27', 'Hybrid', 'Khung nhôm ALX', 'Phuộc nhún trước', 'Shimano 1x8'],
+   chips=['Hybrid', 'Khung nhôm ALX', 'Phuộc nhún trước', 'Shimano 1x8'],
    headline='Hybrid cho mọi chuyến đi trong phố',
    intro='Heist 2 là chiếc hybrid nhập môn của dòng Heist đời 2027: đủ nhanh để đi làm mỗi ngày, đủ bền để rẽ vào đường đất cuối tuần. Khung nhôm ALX, phuộc SR Suntour NEX hành trình 63mm, bộ truyền động Shimano Altus 1x8 tốc độ (líp 11-45T), phanh đĩa dầu Tektro và lốp Kenda 700x45c.',
    features=HEIST_FEAT)
 VI['heist-5'] = dict(file='polygon-heist-5', cat='city', series='Heist', siblings=HEIST_SIB,
-   chips=['Mới MY27', 'Hybrid', 'Khung nhôm ALX', 'Phuộc khoá nhún', 'Shimano CUES'],
+   chips=['Hybrid', 'Khung nhôm ALX', 'Phuộc khoá nhún', 'Shimano CUES'],
    headline='Hybrid đa năng, nâng cấp truyền động CUES',
    intro='Heist 5 nâng cấp lên bộ truyền động Shimano CUES 1x (líp 11-48T) bền bỉ, phuộc SR Suntour NVX32 hành trình 63mm có khoá nhún thuỷ lực, phanh đĩa dầu Shimano MT200 với đĩa 180mm và lốp WTB Riddler 700x45c — một chiếc xe cho cả đi làm lẫn khám phá đường đất.',
    features=HEIST_FEAT)
 VI['heist-7'] = dict(file='polygon-heist-7', cat='city', series='Heist', siblings=HEIST_SIB,
-   chips=['Mới MY27', 'Hybrid', 'Khung nhôm ALX', 'Phuộc hơi', 'Shimano Deore 1x12'],
+   chips=['Hybrid', 'Khung nhôm ALX', 'Phuộc hơi', 'Shimano Deore 1x12'],
    headline='Phiên bản cao nhất của dòng Heist',
    intro='Heist 7 là bản cao cấp nhất của dòng Heist đời 2027: phuộc hơi SR Suntour NVX32 hành trình 63mm có khoá nhún thuỷ lực, bộ truyền động Shimano Deore 1x12 tốc độ (líp 10-51T), cốt yên nhún giảm chấn, pô tăng chỉnh được góc, phanh đĩa dầu Shimano MT200 và lốp WTB Riddler 700x45c.',
    features=HEIST_FEAT)
