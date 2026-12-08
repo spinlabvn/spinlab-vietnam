@@ -100,7 +100,7 @@ def main():
         c = clean(cards[p['href']]).replace('<span class="p-price">', f'<span class="p-date">Đăng ngày {d}</span><span class="p-price">', 1)
         items += c
     main_html = f'''<main id="main" class="pdp listing">
-  <div class="container"><nav class="crumbs" aria-label="Đường dẫn"><ol><li><a href="/trangchu">Trang chủ</a></li><li aria-current="page">Sản phẩm mới</li></ol></nav></div>
+  <div class="container"><nav class="crumbs" aria-label="Đường dẫn"><ol><li><a href="/">Trang chủ</a></li><li aria-current="page">Sản phẩm mới</li></ol></nav></div>
   <section class="list-hero plain">
     <div class="container"><div class="lh-copy"><span class="kicker">Spinlab</span><h1>Sản phẩm mới</h1><p>{len(newest[:args.page])} sản phẩm đăng gần đây nhất — xe đạp Polygon, lốp và phụ kiện Vittoria chính hãng.</p></div></div>
   </section>

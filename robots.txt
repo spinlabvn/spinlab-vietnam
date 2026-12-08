@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /tools/
+Disallow: /data/
+Disallow: /v1-premium
+
+Sitemap: https://spinlab.vn/sitemap.xml

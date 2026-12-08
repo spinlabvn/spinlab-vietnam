@@ -1,5 +1,5 @@
-"""Clean URLs: every internal link drops '.html' and the homepage becomes /trangchu.
-    index.html          -> /trangchu
+"""Clean URLs: every internal link drops '.html' and the homepage is the site root.
+    index.html          -> /   (old /trangchu links too)
     xe-road.html#road   -> /xe-road#road
 Files on disk keep their .html names; the web server maps /xe-road to xe-road.html
 (.htaccess on Hostinger, tools/serve.py locally). Run LAST, after every other build step:
@@ -12,8 +12,8 @@ PAGES = {os.path.basename(f) for f in glob.glob(os.path.join(ROOT, '*.html'))}
 
 
 def url(page):
-    """'index.html' -> '/trangchu', 'xe-road.html' -> '/xe-road'."""
-    return '/trangchu' if page == 'index.html' else '/' + page[:-5]
+    """'index.html' -> '/', 'xe-road.html' -> '/xe-road'."""
+    return '/' if page == 'index.html' else '/' + page[:-5]
 
 
 def norm(href):
@@ -27,7 +27,11 @@ def norm(href):
 LINK = re.compile(r'href="([a-z0-9-]+\.html)((?:[#?][^"]*)?)"')
 
 
+HOME = re.compile(r'href="/trangchu(?=[#?"])')
+
+
 def clean(s):
+    s = HOME.sub('href="/', s)
     return LINK.sub(lambda m: f'href="{url(m.group(1))}{m.group(2)}"' if m.group(1) in PAGES else m.group(0), s)
 
 

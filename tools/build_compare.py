@@ -197,7 +197,7 @@ PAGE_JS = '''// Compare page: render the table from embedded data
 (() => {
   const DATA = %s;
   const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const U=id=>id==='index.html'?'/trangchu':'/'+id.replace(/\.html$/,'');
+  const U=id=>id==='index.html'?'/':'/'+id.replace(/\.html$/,'');
   const C=window.spinlabCompare;
   const q=new URLSearchParams(location.search).get('ids');
   if(q){ const l=q.split(',').map(id=>/\.html$/.test(id)?id:id+'.html').filter(id=>DATA[id]).slice(0,%d).map(id=>({id,name:DATA[id].name,img:DATA[id].img,price:DATA[id].price})); C.save(l); }

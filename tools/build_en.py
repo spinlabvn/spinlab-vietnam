@@ -82,7 +82,7 @@ def url(page, en):
     name = page[:-5]
     if en:
         return '/en/' + en_slug(name)
-    return '/trangchu' if name == 'index' else '/' + name
+    return '/' if name == 'index' else '/' + name
 
 SWITCH_RE = re.compile(r'<button class="lang"[^>]*>.*?</button>|<span class="lang"[^>]*>.*?>EN</a></span>(?:<a href="[^"]*" lang="en" hreflang="en"[^>]*>EN</a></span>)*', re.S)
 ALT_RE = re.compile(r'\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*">')
@@ -114,6 +114,7 @@ def common(s, page, en):
 def to_en(s):
     s = re.sub(r'<html lang="vi"', '<html lang="en"', s, 1)
     # internal links -> /en/...
+    s = re.sub(r'(href=\\?")/(?=[#?"\\])', r'\1/en/home', s)   # homepage (site root)
     s = re.sub(r'(href=\\?")/([a-z0-9-]+)(?=[#?"\\])', lambda m: m.group(1) + ('/en/' + en_slug(m.group(2)) if m.group(2) in NAMES else '/' + m.group(2)), s)
     # relative assets -> absolute (pages now live one folder down)
     s = re.sub(r'((?:src|href|data-src)=\\?")(img/)', r'\1/\2', s)
@@ -121,7 +122,7 @@ def to_en(s):
     # scripts that build URLs / read product ids from links
     s = s.replace(".replace(/^\\//,'')", ".replace(/^\\/(?:en\\/)?/,'')")
     s = s.replace('&hl=vi&z=16&output=embed', '&hl=en&z=16&output=embed')   # footer map labels in English
-    s = s.replace("'/so-sanh", "'/en/compare").replace("'/trangchu'", "'/en/home'").replace("'/'+id", "'/en/'+id")
+    s = s.replace("'/so-sanh", "'/en/compare").replace("'/trangchu'", "'/en/home'").replace("'index.html'?'/':", "'index.html'?'/en/home':").replace("'/'+id", "'/en/'+id")
     return s
 
 
@@ -133,7 +134,8 @@ for page in PAGES:
     vi2 = common(vi, page, False)
     if vi2 != vi:
         open(p, 'w', encoding='utf-8').write(vi2)
-    en, miss = i18n.translate(vi2, D)
+    # seo.py (run after this) rebuilds its own block on both versions: leave it out of the translation
+    en, miss = i18n.translate(re.sub(r'<h1 class="sr-only" data-seo>.*?</h1>', '', re.sub(r'\n?<!-- seo -->.*?<!-- /seo -->', '', vi2, flags=re.S)), D)
     for k in miss:
         missing.setdefault(k, page)
     en = common(to_en(en), page, True)

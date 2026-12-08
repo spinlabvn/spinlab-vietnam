@@ -1,5 +1,5 @@
 """Local preview server with the same clean URLs as .htaccess on Hostinger (/x and /en/x).
-    python3 tools/serve.py            (http://127.0.0.1:8765/trangchu)
+    python3 tools/serve.py            (http://127.0.0.1:8765/)
 """
 import http.server, os, re, sys
 
@@ -25,9 +25,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         path, _, query = self.path.partition('?')
         q = ('?' + query) if query else ''
         if path in ('/', ''):
-            return self._redirect('/trangchu' + q)
-        if path == '/index.html':
-            return self._redirect('/trangchu' + q)
+            self.path = '/index.html' + q
+            return super().do_GET()
+        if path in ('/index.html', '/trangchu', '/trangchu/'):
+            return self._redirect('/' + q)
         m = re.fullmatch(r'/([a-z0-9-]+)\.html', path)
         if m:
             return self._redirect('/' + m.group(1) + q)
@@ -47,5 +48,5 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    print(f'http://127.0.0.1:{PORT}/trangchu')
+    print(f'http://127.0.0.1:{PORT}/')
     http.server.ThreadingHTTPServer(('127.0.0.1', PORT), Handler).serve_forever()
