@@ -15,16 +15,17 @@
   ]
  },
  {
-  "file": "vittoria-air-liner-light-xc.html",
+  "file": "vittoria-air-liner-light-road.html",
   "group": "air-liner",
-  "name": "Air-Liner Light XC",
+  "name": "Air-Liner Light Road",
   "cat": "Air-Liner Light",
-  "tag": "MTB · XC",
-  "desc": "Chỉ 55g · Run-flat tới 25 km",
+  "tag": "Road",
+  "desc": "29–40g · Run-flat tới 50 km",
   "imgs": [
-   "air-liner-light-tire-insert-1",
-   "air-liner-light-tire-insert-2",
-   "air-liner-light-xc"
+   "air-liner-light-road-insert-01",
+   "air-liner-light-road",
+   "air-liner-light-road-insert-03",
+   "air-liner-light-road-insert-02"
   ]
  },
  {
@@ -41,17 +42,16 @@
   ]
  },
  {
-  "file": "vittoria-air-liner-light-road.html",
+  "file": "vittoria-air-liner-light-xc.html",
   "group": "air-liner",
-  "name": "Air-Liner Light Road",
+  "name": "Air-Liner Light XC",
   "cat": "Air-Liner Light",
-  "tag": "Road",
-  "desc": "29–40g · Run-flat tới 50 km",
+  "tag": "MTB · XC",
+  "desc": "Chỉ 55g · Run-flat tới 25 km",
   "imgs": [
-   "air-liner-light-road-insert-01",
-   "air-liner-light-road",
-   "air-liner-light-road-insert-03",
-   "air-liner-light-road-insert-02"
+   "air-liner-light-tire-insert-1",
+   "air-liner-light-tire-insert-2",
+   "air-liner-light-xc"
   ]
  },
  {

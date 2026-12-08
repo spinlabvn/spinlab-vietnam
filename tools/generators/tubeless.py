@@ -182,6 +182,11 @@ P = [
       note='Ảnh minh họa dòng bình FLY 550ml của Vittoria.',
       faq=[('Bình có vừa giá đỡ bình thông thường không?', 'Có, bình 550ml dùng với giá đỡ bình tiêu chuẩn.')]),
 ]
+# Air-Liner order: Road, Gravel, XC, Trail (other products keep their places)
+_AIR = ['vittoria-air-liner-light-road.html', 'vittoria-air-liner-light-gravel.html', 'vittoria-air-liner-light-xc.html', 'vittoria-air-liner-protect-trail.html']
+_idx = [i for i, x in enumerate(P) if x['file'] in _AIR]
+for _i, _x in zip(_idx, sorted((P[i] for i in _idx), key=lambda x: _AIR.index(x['file']))):
+    P[_i] = _x
 # alphabetical (Vietnamese), same order as the menu
 GROUPS = [('air-liner', 'Air-Liner', 'Miếng lót tubeless: chống va vành, chống thủng rắn cắn và chạy run-flat khi xì lốp.'),
           ('rim-tape', 'Băng keo vành', 'Băng keo bịt kín lòng vành để lên tubeless.'),
