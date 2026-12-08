@@ -693,7 +693,7 @@ body{background-color:#FFFBF4;background-image:url("data:image/svg+xml,%3Csvg xm
     <div class="pdp-top">
       <div class="gallery">
         <div class="g-main"><img src="/img/tambora/tambora-7-p.jpg" alt="Polygon TAMBORA 7 Di2" id="g-main" width="1400" height="1050"></div>
-        <ul class="g-thumbs" aria-label="Product photos"><li><button aria-pressed="true" data-src="/img/tambora/tambora-7-p.jpg" data-alt="Polygon TAMBORA 7 Di2 – photo 1"><img src="/img/tambora/tambora-7-p.jpg" alt="Photo 1" loading="lazy"></button></li><li><button aria-pressed="false" data-src="/img/tambora/tambora-7-rf.jpg" data-alt="Polygon TAMBORA 7 Di2 – photo 2"><img src="/img/tambora/tambora-7-rf.jpg" alt="Photo 2" loading="lazy"></button></li><li><button aria-pressed="false" data-src="/img/tambora/tambora-7-lf.jpg" data-alt="Polygon TAMBORA 7 Di2 – photo 3"><img src="/img/tambora/tambora-7-lf.jpg" alt="Photo 3" loading="lazy"></button></li><li><button aria-pressed="false" data-src="/img/tambora/tambora-7-rr.jpg" data-alt="Polygon TAMBORA 7 Di2 – photo 4"><img src="/img/tambora/tambora-7-rr.jpg" alt="Photo 4" loading="lazy"></button></li></ul>
+        <ul class="g-thumbs" aria-label="Product photos"><li><button aria-pressed="true" data-src="/img/tambora/tambora-7-p.jpg" data-alt="Polygon TAMBORA 7 Di2 – photo 1"><img src="/img/tambora/tambora-7-p.jpg" alt="Polygon TAMBORA 7 Di2 – photo 1" loading="lazy"></button></li><li><button aria-pressed="false" data-src="/img/tambora/tambora-7-rf.jpg" data-alt="Polygon TAMBORA 7 Di2 – photo 2"><img src="/img/tambora/tambora-7-rf.jpg" alt="Polygon TAMBORA 7 Di2 – photo 2" loading="lazy"></button></li><li><button aria-pressed="false" data-src="/img/tambora/tambora-7-lf.jpg" data-alt="Polygon TAMBORA 7 Di2 – photo 3"><img src="/img/tambora/tambora-7-lf.jpg" alt="Polygon TAMBORA 7 Di2 – photo 3" loading="lazy"></button></li><li><button aria-pressed="false" data-src="/img/tambora/tambora-7-rr.jpg" data-alt="Polygon TAMBORA 7 Di2 – photo 4"><img src="/img/tambora/tambora-7-rr.jpg" alt="Polygon TAMBORA 7 Di2 – photo 4" loading="lazy"></button></li></ul>
       </div>
       <div class="buy">
         <span class="p-brand">Polygon · Gravel</span>
@@ -823,7 +823,7 @@ body{background-color:#FFFBF4;background-image:url("data:image/svg+xml,%3Csvg xm
   const updSku=()=>{ const el=document.getElementById('sz-sku'); if(el) el.textContent=D.skus[val('color')+'|'+val('size')]||'—'; };
   document.querySelectorAll('input[name=color]').forEach(r=>r.addEventListener('change',()=>{
     const c=D.colors[r.value]; document.getElementById('color-name').textContent=c.label;
-    if(c.images.length){ main.src=c.images[0]; list.innerHTML=c.images.map((u,i)=>`<li><button aria-pressed="${i===0}" data-src="${u}" data-alt="${D.brand} ${D.name} – ${c.label} – photo ${i+1}"><img src="${u}" alt="Photo ${i+1}"></button></li>`).join(''); bindThumbs(); }
+    if(c.images.length){ main.src=c.images[0]; list.innerHTML=c.images.map((u,i)=>`<li><button aria-pressed="${i===0}" data-src="${u}" data-alt="${D.brand} ${D.name} – ${c.label} – photo ${i+1}"><img src="${u}" alt="${D.brand} ${D.name} – ${c.label} – photo ${i+1}"></button></li>`).join(''); bindThumbs(); }
     updSku(); }));
   const geo=document.querySelector('table.geo');
   const hl=()=>{ if(!geo) return; const r=document.querySelector('input[name=size]:checked'); if(!r) return;

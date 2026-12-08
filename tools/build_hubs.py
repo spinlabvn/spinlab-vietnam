@@ -67,8 +67,10 @@ parts = [('lop-xe.html', 'Lốp xe', 'Lốp Vittoria cho road, MTB và gravel.')
          ('tubeless.html', 'Tubeless', 'Keo tự vá, chân van, băng keo vành và miếng lót Air-Liner.'),
          ('ruot-xe.html', 'Ruột xe', 'Ruột xe (săm) butyl Vittoria cho xe road.'),
          ('day-cuon-tay-lai.html', 'Dây cuốn tay lái', 'Dây cuốn ghi đông và nút bịt Emume.')]
+PART_ALT = {'lop-xe.html': 'Lốp xe đạp Vittoria', 'tubeless.html': 'Phụ kiện tubeless Vittoria', 'ruot-xe.html': 'Ruột xe đạp Vittoria',
+            'day-cuon-tay-lai.html': 'Dây cuốn tay lái Emume'}   # image alt text with the product keywords
 page('phu-tung.html', 'Phụ tùng', 'Phụ tùng', 'Spinlab', 'Phụ tùng', 'Lốp, phụ kiện tubeless và dây cuốn tay lái chính hãng.',
-     [tile(f, t, d, count(f), im(first_img(f), t)) for f, t, d in parts],
+     [tile(f, t, d, count(f), im(first_img(f), PART_ALT.get(f, t))) for f, t, d in parts],
      'Phụ tùng chính hãng tại Spinlab: lốp Vittoria, phụ kiện tubeless, dây cuốn tay lái Emume.')
 idx = R('index.html')
 logos = re.findall(r'<a class="brand-tile" href="([^"]+)" aria-label="Sản phẩm ([^"]+)"><span class="bt-inner">(.*?)</span></a>', idx, re.S)

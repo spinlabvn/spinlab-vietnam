@@ -687,7 +687,7 @@ body{background-color:#FFFBF4;background-image:url("data:image/svg+xml,%3Csvg xm
     <div class="pdp-top">
       <div class="gallery">
         <div class="g-main"><img src="img/story/continue-purple.jpg" alt="Story Continue Pro" id="g-main" width="1400" height="1050"></div>
-        <ul class="g-thumbs" aria-label="Ảnh sản phẩm"><li><button aria-pressed="true" data-src="img/story/continue-purple.jpg" data-alt="Story Continue Pro – ảnh 1"><img src="img/story/continue-purple.jpg" alt="Ảnh 1" loading="lazy"></button></li><li><button aria-pressed="false" data-src="img/story/continue-purple-2.jpg" data-alt="Story Continue Pro – ảnh 2"><img src="img/story/continue-purple-2.jpg" alt="Ảnh 2" loading="lazy"></button></li><li><button aria-pressed="false" data-src="img/story/continue-purple-3.jpg" data-alt="Story Continue Pro – ảnh 3"><img src="img/story/continue-purple-3.jpg" alt="Ảnh 3" loading="lazy"></button></li></ul>
+        <ul class="g-thumbs" aria-label="Ảnh sản phẩm"><li><button aria-pressed="true" data-src="img/story/continue-purple.jpg" data-alt="Story Continue Pro – ảnh 1"><img src="img/story/continue-purple.jpg" alt="Story Continue Pro – ảnh 1" loading="lazy"></button></li><li><button aria-pressed="false" data-src="img/story/continue-purple-2.jpg" data-alt="Story Continue Pro – ảnh 2"><img src="img/story/continue-purple-2.jpg" alt="Story Continue Pro – ảnh 2" loading="lazy"></button></li><li><button aria-pressed="false" data-src="img/story/continue-purple-3.jpg" data-alt="Story Continue Pro – ảnh 3"><img src="img/story/continue-purple-3.jpg" alt="Story Continue Pro – ảnh 3" loading="lazy"></button></li></ul>
       </div>
       <div class="buy">
         <span class="p-brand">Story · Trial</span>
@@ -814,7 +814,7 @@ body{background-color:#FFFBF4;background-image:url("data:image/svg+xml,%3Csvg xm
   const updSku=()=>{ const el=document.getElementById('sz-sku'); if(el) el.textContent=D.skus[val('color')+'|'+val('size')]||'—'; };
   document.querySelectorAll('input[name=color]').forEach(r=>r.addEventListener('change',()=>{
     const c=D.colors[r.value]; document.getElementById('color-name').textContent=c.label;
-    if(c.images.length){ main.src=c.images[0]; list.innerHTML=c.images.map((u,i)=>`<li><button aria-pressed="${i===0}" data-src="${u}" data-alt="${D.brand} ${D.name} – ${c.label} – ảnh ${i+1}"><img src="${u}" alt="Ảnh ${i+1}"></button></li>`).join(''); bindThumbs(); }
+    if(c.images.length){ main.src=c.images[0]; list.innerHTML=c.images.map((u,i)=>`<li><button aria-pressed="${i===0}" data-src="${u}" data-alt="${D.brand} ${D.name} – ${c.label} – ảnh ${i+1}"><img src="${u}" alt="${D.brand} ${D.name} – ${c.label} – ảnh ${i+1}"></button></li>`).join(''); bindThumbs(); }
     updSku(); }));
   const geo=document.querySelector('table.geo');
   const hl=()=>{ if(!geo) return; const r=document.querySelector('input[name=size]:checked'); if(!r) return;

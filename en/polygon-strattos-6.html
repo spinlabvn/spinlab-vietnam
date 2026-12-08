@@ -693,7 +693,7 @@ body{background-color:#FFFBF4;background-image:url("data:image/svg+xml,%3Csvg xm
     <div class="pdp-top">
       <div class="gallery">
         <div class="g-main"><img src="https://media.polygonbikes.com/wp-content/uploads/2026/01/29213208/MY26-STRATTOS-6-P.png" alt="Polygon STRATTOS 6" id="g-main" width="1400" height="1050"></div>
-        <ul class="g-thumbs" aria-label="Product photos"><li><button aria-pressed="true" data-src="https://media.polygonbikes.com/wp-content/uploads/2026/01/29213208/MY26-STRATTOS-6-P.png" data-alt="Polygon STRATTOS 6 – photo 1"><img src="https://media.polygonbikes.com/wp-content/uploads/2026/01/29213208/MY26-STRATTOS-6-P.png" alt="Photo 1" loading="lazy"></button></li><li><button aria-pressed="false" data-src="https://media.polygonbikes.com/wp-content/uploads/2026/01/29213252/MY26-STRATTOS-6-RF.png" data-alt="Polygon STRATTOS 6 – photo 2"><img src="https://media.polygonbikes.com/wp-content/uploads/2026/01/29213252/MY26-STRATTOS-6-RF.png" alt="Photo 2" loading="lazy"></button></li></ul>
+        <ul class="g-thumbs" aria-label="Product photos"><li><button aria-pressed="true" data-src="https://media.polygonbikes.com/wp-content/uploads/2026/01/29213208/MY26-STRATTOS-6-P.png" data-alt="Polygon STRATTOS 6 – photo 1"><img src="https://media.polygonbikes.com/wp-content/uploads/2026/01/29213208/MY26-STRATTOS-6-P.png" alt="Polygon STRATTOS 6 – photo 1" loading="lazy"></button></li><li><button aria-pressed="false" data-src="https://media.polygonbikes.com/wp-content/uploads/2026/01/29213252/MY26-STRATTOS-6-RF.png" data-alt="Polygon STRATTOS 6 – photo 2"><img src="https://media.polygonbikes.com/wp-content/uploads/2026/01/29213252/MY26-STRATTOS-6-RF.png" alt="Polygon STRATTOS 6 – photo 2" loading="lazy"></button></li></ul>
       </div>
       <div class="buy">
         <span class="p-brand">Polygon · Road bikes</span>
@@ -823,7 +823,7 @@ body{background-color:#FFFBF4;background-image:url("data:image/svg+xml,%3Csvg xm
   const updSku=()=>{ const el=document.getElementById('sz-sku'); if(el) el.textContent=D.skus[val('color')+'|'+val('size')]||'—'; };
   document.querySelectorAll('input[name=color]').forEach(r=>r.addEventListener('change',()=>{
     const c=D.colors[r.value]; document.getElementById('color-name').textContent=c.label;
-    if(c.images.length){ main.src=c.images[0]; list.innerHTML=c.images.map((u,i)=>`<li><button aria-pressed="${i===0}" data-src="${u}" data-alt="${D.brand} ${D.name} – ${c.label} – photo ${i+1}"><img src="${u}" alt="Photo ${i+1}"></button></li>`).join(''); bindThumbs(); }
+    if(c.images.length){ main.src=c.images[0]; list.innerHTML=c.images.map((u,i)=>`<li><button aria-pressed="${i===0}" data-src="${u}" data-alt="${D.brand} ${D.name} – ${c.label} – photo ${i+1}"><img src="${u}" alt="${D.brand} ${D.name} – ${c.label} – photo ${i+1}"></button></li>`).join(''); bindThumbs(); }
     updSku(); }));
   const geo=document.querySelector('table.geo');
   const hl=()=>{ if(!geo) return; const r=document.querySelector('input[name=size]:checked'); if(!r) return;
