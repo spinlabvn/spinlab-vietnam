@@ -181,7 +181,7 @@
     "text": "Additional layer on the bead provides extra protection."
    }
   ],
-  "wide_rim": "",
+  "wide_rim": "29 mm tire section width on 25 mm internal rim width, with optimized casing shape and tread width for modern wide rims, to improve aerodynamics, puncture resistance and cornering capabilities at maximum lean angles.",
   "tagline": "Featuring an advanced Graphene + Silica compound specifically designed to provide unparalleled efficiency, Corsa PRO Speed maximizes speed, grip, and control ensuring faster times and smoother rides.",
   "summary": "Whether you're a professional racer or amateur racer, the Corsa PRO Speed is made to enhance your riding experience and achieve your best performance in Time Trial and Triathlon use."
  },
@@ -621,6 +621,14 @@
    {
     "title": "Race Formulation powered by Graphene + Silica",
     "text": "Optimized for fast and technical terrains, this race-ready compound blend balances speed with control."
+   },
+   {
+    "title": "XC Race Casing",
+    "text": "This Race Casing 60 TPI Nylon offers a supple yet robust structure that enhances puncture resistance and impact absorption without compromising speed. Consistent deformation across tread and sidewall ensures peak performance in cross-country racing."
+   },
+   {
+    "title": "Bead Shield",
+    "text": "Additional layer on the bead provides extra protection."
    }
   ],
   "wide_rim": "",
@@ -749,6 +757,14 @@
    {
     "title": "Race Formulation powered by Graphene + Silica",
     "text": "Optimized for fast and technical terrains, this race-ready compound blend balances speed with control."
+   },
+   {
+    "title": "XC Race Casing",
+    "text": "This Race Casing 60 TPI Nylon offers a supple yet robust structure that enhances puncture resistance and impact absorption without compromising speed. Consistent deformation across tread and sidewall ensures peak performance in cross-country racing."
+   },
+   {
+    "title": "Bead Shield",
+    "text": "Additional layer on the bead provides extra protection."
    }
   ],
   "wide_rim": "",
@@ -1033,6 +1049,10 @@
    {
     "title": "120-TPI Nylon Casing",
     "text": "A supple, abrasion-resistant nylon casing. More durable, more reliable, and longer lasting with a high TPI of 120 that decreases rolling resistance and maintains a responsive, high-grip connection with terrain."
+   },
+   {
+    "title": "Bead Shield",
+    "text": "Additional layer on the bead provides extra protection."
    }
   ],
   "wide_rim": "",
@@ -1663,6 +1683,14 @@
    {
     "title": "Race Formulation powered by Graphene + Silica",
     "text": "Optimized for fast and technical terrains, this race-ready compound blend balances speed with control."
+   },
+   {
+    "title": "XC Race Casing",
+    "text": "This Race Casing 60 TPI Nylon offers a supple yet robust structure that enhances puncture resistance and impact absorption without compromising speed. Consistent deformation across tread and sidewall ensures peak performance in cross-country racing."
+   },
+   {
+    "title": "Bead Shield",
+    "text": "Additional layer on the bead provides extra protection."
    }
   ],
   "wide_rim": "",
@@ -1772,6 +1800,14 @@
    {
     "title": "Race Formulation powered by Graphene + Silica",
     "text": "Optimized for fast and technical terrains, this race-ready compound blend balances speed with control."
+   },
+   {
+    "title": "XC Race Casing",
+    "text": "This Race Casing 60 TPI Nylon offers a supple yet robust structure that enhances puncture resistance and impact absorption without compromising speed. Consistent deformation across tread and sidewall ensures peak performance in cross-country racing."
+   },
+   {
+    "title": "Bead Shield",
+    "text": "Additional layer on the bead provides extra protection."
    }
   ],
   "wide_rim": "",

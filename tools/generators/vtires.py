@@ -199,7 +199,11 @@ def page(L):
     spec_html = vcommon.spec_section([(h, lab) for h, lab, b, d in vers], lambda h: load(h)['variants'])
     vfield = (f'<fieldset class="opt-group"><legend>Phiên bản</legend><div class="size-opts">{vopts}</div><p class="ver-desc" id="ver-desc">{E(vers[0][2])}</p></fieldset>' if len(vers) > 1 else f'<p class="ver-desc" id="ver-desc"><b>{E(vers[0][1])}</b> — {E(vers[0][2])}</p>')
     terrain = ''.join(f'<li>{E(x)}</li>' for x in L['terrain'])
-    faq = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in L.get('faq') or {'road': FAQ_ROAD, 'dirtjump': FAQ_DJ}.get(L['type'], FAQ_MTB))
+    faqs = list(L.get('faq') or {'road': FAQ_ROAD, 'dirtjump': FAQ_DJ}.get(L['type'], FAQ_MTB))
+    hk = vcommon.hookless_faq([(h, lab) for h, lab, b, d in vers], lambda h: load(h)['variants'])
+    if hk and not L.get('faq'):   # answer from Vittoria's rim-compatibility data instead of "ask us"
+        faqs = [f for f in faqs if 'hookless' not in f[0]] + [('Có lắp được trên vành hookless không?', hk)]
+    faq = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faqs)
     fig = imgs0[2] if len(imgs0) > 2 else imgs0[-1]
     vtable_open, vtable_close = ('', '') if len(vers) > 1 else ('<!--', '-->')
 
@@ -291,7 +295,7 @@ def page(L):
     p = shell
     p = re.sub(r'<title>.*?</title>', f'<title>Vittoria {E(name)} — {TL[2]} — Spinlab</title>', p, 1, flags=re.S)
     p = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{TL[2]} Vittoria {E(name)}: {E(L["headline"])}. Phân phối chính hãng bởi Spinlab.">', p, 1)
-    p = p.replace('</style>', CSS + vcommon.CSS + '</style>', 1)
+    p = p.replace('</style>', CSS + ''.join(l + '\n' for l in vcommon.CSS.split('\n') if l and not (l.startswith('.v-notes') and l in p)) + '</style>', 1)   # shell (corsa-pro.html) may already carry some rules
     p = re.sub(r'<main id="main" class="pdp">.*?</main>', lambda m: main, p, 1, flags=re.S)
     p = re.sub(r'// Product gallery \+ size selector.*?\}\)\(\);\n', lambda m: js, p, 1, flags=re.S)
     open(os.path.join(D, L['file']), 'w', encoding='utf-8').write(p)

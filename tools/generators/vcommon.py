@@ -4,6 +4,10 @@ import stock
 E = html.escape
 HERE = os.path.dirname(os.path.abspath(__file__))
 TECH = json.load(open(os.path.join(HERE, 'vtech.json'), encoding='utf-8'))
+# vittoria.com "Rim compatibility" / "Safety regulation" / notes per size and colour (vextra.json)
+EXTRA = json.load(open(os.path.join(HERE, 'vextra.json'), encoding='utf-8'))['products']
+TECH.setdefault('corsa-pro-limited', dict(TECH['corsa-pro-tubeless-ready']))   # Corsa PRO TLR in a limited colour
+EXTRA.setdefault('corsa-pro-limited', EXTRA['corsa-pro-tubeless-ready'])
 
 # Spinlab's stock list decides what is shown (stock.py). Variants Vittoria's shop data lacks or lists without a SKU:
 OVERRIDES = {
@@ -56,6 +60,7 @@ TECH_VI = {
  'inner shield': ('Inner Shield', 'Lớp bảo vệ bổ sung bên trong, yên tâm trên mọi cung đường.'),
  'natural brown color': ('Màu nâu tự nhiên', 'Sản phẩm làm từ vật liệu tự nhiên nên màu sắc có thể khác nhau đôi chút giữa các lốp; hiệu năng không thay đổi.'),
  'organic cotton casing': ('Thân lốp cotton hữu cơ', 'Thân lốp cotton hữu cơ nhiều lớp gia cường bằng latex tự nhiên — cảm giác đạp mềm mại hơn, giảm ô nhiễm nông nghiệp.'),
+ 'xc race casing': ('Thân lốp XC Race', 'Thân lốp nylon 60 TPI mềm mại nhưng chắc chắn, tăng khả năng chống thủng và hấp thụ va đập mà không giảm tốc độ; biến dạng đều từ mặt lốp đến thành lốp cho hiệu năng tối đa khi đua cross country.'),
  'race casing': ('Thân lốp Race', 'Cấu trúc nylon nhiều lớp mềm mại và đáng tin cậy — giảm mỏi, tăng độ tin cậy ngày thi đấu.'),
  'race formulation graphene + silica': ('Hợp chất Race Graphene + Silica', 'Hợp chất bền, tối ưu cho độ bám lâu dài và lực cản lăn thấp, tuổi thọ cao.'),
  'race formulation powered by graphene + silica': ('Hợp chất Race Graphene + Silica', 'Hợp chất thi đấu tối ưu cho địa hình nhanh và kỹ thuật, cân bằng giữa tốc độ và khả năng kiểm soát.'),
@@ -82,7 +87,48 @@ CSS = '''
 .spec-table td,.spec-table th{white-space:nowrap}
 .spec-table td:nth-child(5){font-variant-numeric:tabular-nums;font-weight:600}
 .spec-table tr.on{background:#FFF7D6}
+.v-notes{margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.v-notes h3{margin:0 0 8px;font-size:15px}
+.v-notes ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted);line-height:1.6}
 '''
+NOTES_VI = {
+    'S': 'Không dùng keo (sealant) có chứa amoniac: amoniac làm hỏng thân lốp cotton, nylon và miếng lót tubeless. Hư hỏng do keo không phù hợp không được bảo hành.',
+    'C': 'Không rửa lốp bằng máy xịt áp lực cao vì có thể làm hỏng lốp; dùng nước áp lực thấp với bàn chải mềm hoặc khăn.',
+    'N': 'Terreno PRO làm từ vật liệu tự nhiên nên màu sắc và bề mặt có thể khác nhau đôi chút, đôi khi hơi "đổ mồ hôi" do hợp chất tự nhiên. Đây là đặc điểm bình thường, không ảnh hưởng hiệu năng và độ bền.',
+    'A': 'Họa tiết trang trí trên lốp có thể khác đôi chút tùy lô sản xuất; hiệu năng và thông số không thay đổi.',
+}
+
+
+def extra(h, size, color):
+    """[hookless 'Y'/'N', max load kg] for one size/colour (same size in another colour if needed), or None."""
+    m = EXTRA.get(h, {}).get('m', {})
+    return m.get(f'{size}|{color}') or next((v for k, v in m.items() if k.split('|')[0] == size), None)
+
+
+def notes_html(vers):
+    flags = ''.join(EXTRA.get(h, {}).get('n', '') for h, lab in vers)
+    items = [NOTES_VI[k] for k in 'SCNA' if k in flags]
+    return (f'<div class="v-notes"><h3>Lưu ý từ Vittoria</h3><ul>' + ''.join(f'<li>{E(x)}</li>' for x in items) + '</ul></div>') if items else ''
+
+
+def hookless_faq(vers, variants_of):
+    """FAQ answer on hookless rims from the sizes Spinlab sells, or None when Vittoria gives no data."""
+    yes, no = [], []
+    for h, lab in vers:
+        for v in variants_of(h):
+            x = extra(h, v['size'], v['color'])
+            if x:
+                (yes if x[0] == 'Y' else no).append(v['size'])
+    yes, no = list(dict.fromkeys(yes)), [s for s in dict.fromkeys(no) if s not in yes]
+    if not yes and not no:
+        return None
+    tail = ' Xem cột "Vành hookless" trong Bảng kỹ thuật; khi lắp trên vành hookless hãy tuân thủ áp suất tối đa của vành và lốp.'
+    if yes and not no:
+        return 'Có. Theo Vittoria, các kích cỡ Spinlab đang có (' + ', '.join(yes) + ') đều tương thích vành hookless.' + tail
+    if no and not yes:
+        return 'Không. Theo Vittoria, các kích cỡ này (' + ', '.join(no) + ') không dùng cho vành hookless; hãy lắp trên vành có móc (hooked).'
+    return ('Tùy kích cỡ. Theo Vittoria, cỡ ' + ', '.join(yes) + ' tương thích vành hookless; cỡ ' + ', '.join(no) + ' không dùng cho vành hookless.' + tail)
+
 
 
 def tech_section(vers):
@@ -122,12 +168,17 @@ def spec_section(vers, variants_of):
         for r in chart:
             s, c = r.get('Size', ''), r.get('Color', '')
             code = sku.get((s, c), '')
+            x = extra(h, s, c)
+            hk = {'Y': 'Có', 'N': 'Không'}.get(x[0], '—') if x else '—'
+            ld = f'{x[1]} kg' if x and x[1] else '—'
             rows += (f'<tr data-sku="{code}" data-key="{E(s)}|{E(c)}">' + (f'<td>{E(lab)}</td>' if multi else '') +
-                     f'<td>{E(s)}</td><td>{E(r.get("ETRTO", "—").replace(chr(8203), ""))}</td><td>{E(COLOR_VI.get(c, c))}</td><td>{E(r.get("Weight", "—"))}</td><td>{code or "—"}</td></tr>')
-    head = ('<th scope="col">Phiên bản</th>' if multi else '') + '<th scope="col">Kích thước</th><th scope="col">ETRTO</th><th scope="col">Màu</th><th scope="col">Trọng lượng</th><th scope="col">Mã sản phẩm</th>'
+                     f'<td>{E(s)}</td><td>{E(r.get("ETRTO", "—").replace(chr(8203), ""))}</td><td>{E(COLOR_VI.get(c, c))}</td><td>{E(r.get("Weight", "—"))}</td><td>{code or "—"}</td>'
+                     f'<td>{hk}</td><td>{ld}</td></tr>')
+    head = ('<th scope="col">Phiên bản</th>' if multi else '') + '<th scope="col">Kích thước</th><th scope="col">ETRTO</th><th scope="col">Màu</th><th scope="col">Trọng lượng</th><th scope="col">Mã sản phẩm</th><th scope="col">Vành hookless</th><th scope="col">Tải tối đa</th>'
     return (f'<section class="pdp-sec" id="ma-san-pham"><h2>Bảng kỹ thuật</h2>'
             f'<div class="table-wrap"><table class="sku-table spec-table"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
-            f'<p class="geo-note">Dòng đang chọn được tô màu. Trọng lượng và ETRTO theo công bố của Vittoria; vui lòng liên hệ Spinlab để kiểm tra hàng có sẵn.</p></section>')
+            f'<p class="geo-note">Dòng đang chọn được tô màu. Trọng lượng, ETRTO, khả năng lắp vành hookless và tải tối đa (kg mỗi lốp) theo công bố của Vittoria; vui lòng liên hệ Spinlab để kiểm tra hàng có sẵn.</p>'
+            f'{notes_html(vers)}</section>')
 
 
 TECH_JS = "document.querySelectorAll('[data-tech]').forEach(el=>el.hidden=el.dataset.tech!=String(ver));"

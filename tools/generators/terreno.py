@@ -149,7 +149,8 @@ def page(P):
     twin_html = ('<section class="pdp-sec" id="phien-ban"><h2>Phiên bản khác của T' + str(P['t']) + '</h2><div class="grid related" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">' + ''.join(card(o) for o in twin) + '</div></section>') if twin else ''
     fam_label = 'Terreno PRO' if P['fam'] == 'pro' else 'Terreno Endurance'
     terrain = ''.join(f'<li>{E(x)}</li>' for x in L['terrain'])
-    faq = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in FAQ)
+    hk = vcommon.hookless_faq([(h, lab) for h, lab, b, d in vers], lambda hh: load(hh)['variants'])
+    faq = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in FAQ + ([('Có lắp được trên vành hookless không?', hk)] if hk else []))
     aka = f' <span class="aka">· {E(L["aka"])}</span>' if L['aka'] else ''
 
     main = f'''<main id="main" class="pdp">
@@ -240,7 +241,7 @@ def page(P):
     p = shell
     p = re.sub(r'<title>.*?</title>', f'<title>Vittoria {E(name)} — Lốp gravel — Spinlab</title>', p, 1, flags=re.S)
     p = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="Lốp gravel Vittoria {E(name)}: {E(L["headline"])}. Phân phối chính hãng bởi Spinlab.">', p, 1)
-    p = p.replace('</style>', CSS + vcommon.CSS + '</style>', 1)
+    p = p.replace('</style>', CSS + ''.join(l + '\n' for l in vcommon.CSS.split('\n') if l and not (l.startswith('.v-notes') and l in p)) + '</style>', 1)   # shell (corsa-pro.html) may already carry some rules
     p = re.sub(r'<main id="main" class="pdp">.*?</main>', lambda m: main, p, 1, flags=re.S)
     p = re.sub(r'// Product gallery \+ size selector.*?\}\)\(\);\n', lambda m: js, p, 1, flags=re.S)
     out = P['file']

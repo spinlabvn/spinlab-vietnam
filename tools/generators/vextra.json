@@ -1,0 +1,877 @@
+{
+ "note": "From vittoria.com product pages (Rim compatibility, Safety regulation, notes), 2026-12-10. m: \"size|colour\" -> [hookless Y/N, max load kg/tyre]; n: notes S=no-ammonia sealant, A=batch design variations, C=no pressure washer, N=Terreno PRO natural materials",
+ "products": {
+  "barzo-xc-race": {
+   "m": {
+    "29x2.25|Brown": [
+     "Y",
+     "115"
+    ],
+    "29x2.25|Black": [
+     "Y",
+     "115"
+    ],
+    "29x2.4|Brown": [
+     "Y",
+     "128"
+    ],
+    "29x2.4|Black": [
+     "Y",
+     "128"
+    ]
+   },
+   "n": "S"
+  },
+  "corsa-n-ext-tube-type": {
+   "m": {
+    "700x24c|Black": [
+     "N",
+     "80"
+    ],
+    "700x26c|Black": [
+     "N",
+     "80"
+    ],
+    "700x28c|Black": [
+     "N",
+     "80"
+    ],
+    "700x30c|Black": [
+     "N",
+     "92.5"
+    ],
+    "700x32c|Black": [
+     "N",
+     "92.5"
+    ],
+    "700x34c|Black": [
+     "N",
+     "92.5"
+    ]
+   },
+   "n": "A"
+  },
+  "corsa-n-ext-tubeless-ready": {
+   "m": {
+    "700x24c|Black": [
+     "N",
+     "80"
+    ],
+    "700x26c|Black": [
+     "N",
+     "80"
+    ],
+    "700x28c|Black": [
+     "Y",
+     "80"
+    ],
+    "700x29cWR|Black": [
+     "Y",
+     "80"
+    ],
+    "700x30c|Black": [
+     "Y",
+     "92.5"
+    ],
+    "700x32c|Black": [
+     "Y",
+     "92.5"
+    ],
+    "700x34c|Black": [
+     "Y",
+     "92.5"
+    ]
+   },
+   "n": "SA"
+  },
+  "corsa-pro-speed-tubeless-ready": {
+   "m": {
+    "700x24c|Cotton Tan": [
+     "N",
+     "80"
+    ],
+    "700x26c|Cotton Tan": [
+     "N",
+     "80"
+    ],
+    "700x28c|Cotton Tan": [
+     "Y",
+     "80"
+    ],
+    "700x29cWR|Cotton Tan": [
+     "Y",
+     "80"
+    ],
+    "700x30c|Cotton Tan": [
+     "Y",
+     "92.5"
+    ]
+   },
+   "n": "SAC"
+  },
+  "corsa-pro-tube-type": {
+   "m": {
+    "700x26c|Cotton Tan": [
+     "N",
+     "80"
+    ],
+    "700x28c|Cotton Tan": [
+     "Y",
+     "80"
+    ],
+    "700x30c|Cotton Tan": [
+     "Y",
+     "92.5"
+    ]
+   },
+   "n": "AC"
+  },
+  "corsa-pro-tubeless-ready": {
+   "m": {
+    "700x24c|Cotton Tan": [
+     "N",
+     "80"
+    ],
+    "700x26c|Cotton Tan": [
+     "N",
+     "80"
+    ],
+    "700x28c|Cotton Tan": [
+     "Y",
+     "80"
+    ],
+    "700x29cWR|Cotton Tan": [
+     "Y",
+     "80"
+    ],
+    "700x30c|Cotton Tan": [
+     "Y",
+     "92.5"
+    ],
+    "700x32c|Cotton Tan": [
+     "Y",
+     "92.5"
+    ]
+   },
+   "n": "SAC"
+  },
+  "corsa-pro-tubular": {
+   "m": {
+    "23-28|Cotton Tan": [
+     "N",
+     "80"
+    ],
+    "25-28|Cotton Tan": [
+     "N",
+     "80"
+    ],
+    "28-28|Cotton Tan": [
+     "N",
+     "80"
+    ],
+    "30-28|Cotton Tan": [
+     "N",
+     "80"
+    ]
+   },
+   "n": "AC"
+  },
+  "juniores-tubular": {
+   "m": {
+    "21-20|Para": [
+     "N",
+     "65"
+    ],
+    "21-22|Para": [
+     "N",
+     "65"
+    ],
+    "21-24|Para": [
+     "N",
+     "65"
+    ],
+    "21-26|Para": [
+     "N",
+     "80"
+    ]
+   },
+   "n": "A"
+  },
+  "martello-enduro-race": {
+   "m": {
+    "27.5x2.4|Black": [
+     "Y",
+     "121"
+    ],
+    "27.5x2.6|Black": [
+     "Y",
+     "118"
+    ],
+    "29x2.4|Black": [
+     "Y",
+     "128"
+    ],
+    "29x2.6|Black": [
+     "Y",
+     "121"
+    ]
+   },
+   "n": "S"
+  },
+  "martello-enduro": {
+   "m": {
+    "27.5x2.4|Black": [
+     "Y",
+     "121"
+    ],
+    "27.5x2.6|Black": [
+     "Y",
+     "118"
+    ],
+    "27.5x2.8|Black": [
+     "Y",
+     "118"
+    ],
+    "29x2.4|Black": [
+     "Y",
+     "128"
+    ],
+    "29x2.6|Black": [
+     "Y",
+     "121"
+    ]
+   },
+   "n": "S"
+  },
+  "martello-trail": {
+   "m": {
+    "27.5x2.4|Black": [
+     "Y",
+     "121"
+    ],
+    "27.5x2.6|Black": [
+     "Y",
+     "118"
+    ],
+    "27.5x2.8|Black": [
+     "Y",
+     "118"
+    ],
+    "29x2.4|Brown": [
+     "Y",
+     "128"
+    ],
+    "29x2.4|Black": [
+     "Y",
+     "128"
+    ],
+    "29x2.6|Black": [
+     "Y",
+     "121"
+    ]
+   },
+   "n": "S"
+  },
+  "mazza-enduro-race": {
+   "m": {
+    "27.5x2.4|Black": [
+     "Y",
+     "121"
+    ],
+    "27.5x2.6|Black": [
+     "Y",
+     "118"
+    ],
+    "29x2.4|Black": [
+     "Y",
+     "128"
+    ],
+    "29x2.6|Black": [
+     "Y",
+     "121"
+    ]
+   },
+   "n": "S"
+  },
+  "mazza-enduro": {
+   "m": {
+    "27.5x2.4|Black": [
+     "Y",
+     "121"
+    ],
+    "27.5x2.6|Black": [
+     "Y",
+     "118"
+    ],
+    "29x2.4|Black": [
+     "Y",
+     "128"
+    ],
+    "29x2.6|Black": [
+     "Y",
+     "121"
+    ]
+   },
+   "n": "S"
+  },
+  "mazza-trail": {
+   "m": {
+    "27.5x2.4|Black": [
+     "Y",
+     "121"
+    ],
+    "27.5x2.6|Black": [
+     "Y",
+     "118"
+    ],
+    "29x2.4|Brown": [
+     "Y",
+     "128"
+    ],
+    "29x2.4|Black": [
+     "Y",
+     "128"
+    ],
+    "29x2.6|Black": [
+     "Y",
+     "121"
+    ]
+   },
+   "n": "S"
+  },
+  "mezcal-xc-race": {
+   "m": {
+    "29x2.25|Brown": [
+     "Y",
+     "115"
+    ],
+    "29x2.25|Black": [
+     "Y",
+     "115"
+    ],
+    "29x2.4|Brown": [
+     "Y",
+     "128"
+    ],
+    "29x2.4|Black": [
+     "Y",
+     "128"
+    ],
+    "29x2.6|Black": [
+     "Y",
+     "121"
+    ]
+   },
+   "n": "S"
+  },
+  "mezcal-xc-trail": {
+   "m": {
+    "26x2.1|Black": [
+     "Y",
+     "109"
+    ],
+    "27.5x2.1|Black": [
+     "Y",
+     "112"
+    ],
+    "27.5x2.25|Black": [
+     "Y",
+     "112"
+    ],
+    "27.5x2.4|Black": [
+     "Y",
+     "121"
+    ],
+    "27.5x2.6|Black": [
+     "Y",
+     "118"
+    ],
+    "29x2.1|Black": [
+     "Y",
+     "115"
+    ],
+    "29x2.25|Black": [
+     "Y",
+     "115"
+    ],
+    "29x2.4|Brown": [
+     "Y",
+     "128"
+    ],
+    "29x2.4|Black": [
+     "Y",
+     "128"
+    ],
+    "29x2.6|Black": [
+     "Y",
+     "121"
+    ]
+   },
+   "n": "S"
+  },
+  "peyote-xc-race": {
+   "m": {
+    "29x2.25|Brown": [
+     "Y",
+     "115"
+    ],
+    "29x2.25|Black": [
+     "Y",
+     "115"
+    ],
+    "29x2.4|Brown": [
+     "Y",
+     "128"
+    ],
+    "29x2.4|Black": [
+     "Y",
+     "128"
+    ],
+    "29x2.6|Black": [
+     "Y",
+     "121"
+    ]
+   },
+   "n": "S"
+  },
+  "peyote-xc-trail": {
+   "m": {
+    "29x2.1|Black": [
+     "Y",
+     "115"
+    ],
+    "29x2.25|Black": [
+     "Y",
+     "115"
+    ],
+    "29x2.4|Brown": [
+     "Y",
+     "128"
+    ],
+    "29x2.4|Black": [
+     "Y",
+     "128"
+    ],
+    "29x2.6|Black": [
+     "Y",
+     "121"
+    ]
+   },
+   "n": "S"
+  },
+  "rubino-tube-type": {
+   "m": {
+    "700x26c|Black": [
+     "N",
+     "80"
+    ],
+    "700x28c|Black": [
+     "Y",
+     "80"
+    ],
+    "700x28c|Tan": [
+     "Y",
+     "80"
+    ],
+    "700x30c|Black": [
+     "Y",
+     "92.5"
+    ],
+    "700x30c|Tan": [
+     "Y",
+     "92.5"
+    ],
+    "700x32c|Black": [
+     "Y",
+     "92.5"
+    ],
+    "700x32c|Tan": [
+     "Y",
+     "92.5"
+    ],
+    "700x34c|Black": [
+     "Y",
+     "92.5"
+    ],
+    "700x34c|Tan": [
+     "Y",
+     "92.5"
+    ]
+   },
+   "n": ""
+  },
+  "rubino-tubeless-ready": {
+   "m": {
+    "700x26c|Black": [
+     "N",
+     "80"
+    ],
+    "700x28c|Tan": [
+     "Y",
+     "80"
+    ],
+    "700x28c|Black": [
+     "Y",
+     "80"
+    ],
+    "700x30c|Tan": [
+     "Y",
+     "92.5"
+    ],
+    "700x30c|Black": [
+     "Y",
+     "92.5"
+    ],
+    "700x32c|Tan": [
+     "Y",
+     "92.5"
+    ],
+    "700x32c|Black": [
+     "Y",
+     "92.5"
+    ],
+    "700x34c|Tan": [
+     "Y",
+     "92.5"
+    ],
+    "700x34c|Black": [
+     "Y",
+     "92.5"
+    ]
+   },
+   "n": ""
+  },
+  "tattoo": {
+   "m": {
+    "20x2.4|Black": [
+     "N",
+     "103"
+    ],
+    "26x2.3|Black": [
+     "N",
+     "109"
+    ],
+    "29x2.3|Black": [
+     "N",
+     "115"
+    ]
+   },
+   "n": "A"
+  },
+  "terreno-pro-t10-hardpack-gravel-race": {
+   "m": {
+    "700x35c|Natural Brown": [
+     "Y",
+     "103"
+    ],
+    "700x40c|Natural Brown": [
+     "Y",
+     "106"
+    ],
+    "700x45c|Natural Brown": [
+     "Y",
+     "112"
+    ]
+   },
+   "n": "SN"
+  },
+  "terreno-pro-t30-fine-loose-gravel-race": {
+   "m": {
+    "700x35c|Natural Brown": [
+     "Y",
+     "103"
+    ],
+    "700x40c|Natural Brown": [
+     "Y",
+     "106"
+    ],
+    "700x45c|Natural Brown": [
+     "Y",
+     "112"
+    ]
+   },
+   "n": "SN"
+  },
+  "terreno-pro-t50-mixed-gravel-race": {
+   "m": {
+    "700x35c|Natural Brown": [
+     "Y",
+     "103"
+    ],
+    "700x40c|Natural Brown": [
+     "Y",
+     "106"
+    ],
+    "700x45c|Natural Brown": [
+     "Y",
+     "112"
+    ]
+   },
+   "n": "SN"
+  },
+  "terreno-t10-hardpack-gravel-endurance": {
+   "m": {
+    "700x37c|Black": [
+     "Y",
+     "95"
+    ],
+    "700x40c|Brown": [
+     "Y",
+     "106"
+    ],
+    "700x40c|Black": [
+     "Y",
+     "106"
+    ],
+    "700x45c|Brown": [
+     "Y",
+     "112"
+    ],
+    "700x45c|Black": [
+     "Y",
+     "112"
+    ],
+    "650x47b|Black": [
+     "Y",
+     "109"
+    ],
+    "700x50c|Brown": [
+     "Y",
+     "115"
+    ],
+    "700x50c|Black": [
+     "Y",
+     "115"
+    ],
+    "700x55c|Brown": [
+     "Y",
+     "115"
+    ],
+    "700x55c|Black": [
+     "Y",
+     "115"
+    ]
+   },
+   "n": "S"
+  },
+  "terreno-t30-gravel-endurance": {
+   "m": {
+    "700x37c|Black": [
+     "Y",
+     "95"
+    ],
+    "700x40c|Brown": [
+     "Y",
+     "106"
+    ],
+    "700x40c|Black": [
+     "Y",
+     "106"
+    ],
+    "700x45c|Brown": [
+     "Y",
+     "112"
+    ],
+    "700x45c|Black": [
+     "Y",
+     "112"
+    ],
+    "650x47b|Black": [
+     "Y",
+     "109"
+    ],
+    "700x50c|Brown": [
+     "Y",
+     "115"
+    ],
+    "700x50c|Black": [
+     "Y",
+     "115"
+    ],
+    "700x55c|Brown": [
+     "Y",
+     "115"
+    ],
+    "700x55c|Black": [
+     "Y",
+     "115"
+    ]
+   },
+   "n": "S"
+  },
+  "terreno-t50-tubeless-ready": {
+   "m": {
+    "700x40c|Black": [
+     "Y",
+     "106"
+    ],
+    "700x40c|Brown": [
+     "Y",
+     "106"
+    ],
+    "700x45c|Black": [
+     "Y",
+     "112"
+    ],
+    "700x45c|Brown": [
+     "Y",
+     "112"
+    ],
+    "700x50c|Black": [
+     "Y",
+     "115"
+    ],
+    "700x50c|Brown": [
+     "Y",
+     "115"
+    ],
+    "700x55c|Black": [
+     "Y",
+     "115"
+    ],
+    "700x55c|Brown": [
+     "Y",
+     "115"
+    ]
+   },
+   "n": "S"
+  },
+  "terreno-t60-gravel-endurance": {
+   "m": {
+    "700x40c|Brown": [
+     "Y",
+     "106"
+    ],
+    "700x40c|Black": [
+     "Y",
+     "106"
+    ],
+    "700x45c|Brown": [
+     "Y",
+     "112"
+    ],
+    "700x45c|Black": [
+     "Y",
+     "112"
+    ]
+   },
+   "n": "S"
+  },
+  "terreno-t70-gravel-endurance": {
+   "m": {
+    "700x37c|Black": [
+     "Y",
+     "95"
+    ],
+    "700x40c|Brown": [
+     "Y",
+     "106"
+    ],
+    "700x40c|Black": [
+     "Y",
+     "106"
+    ],
+    "700x45c|Brown": [
+     "Y",
+     "112"
+    ],
+    "700x45c|Black": [
+     "Y",
+     "112"
+    ],
+    "700x50c|Brown": [
+     "Y",
+     "115"
+    ],
+    "700x50c|Black": [
+     "Y",
+     "115"
+    ],
+    "700x55c|Brown": [
+     "Y",
+     "115"
+    ],
+    "700x55c|Black": [
+     "Y",
+     "115"
+    ]
+   },
+   "n": "S"
+  },
+  "terreno-xc-race": {
+   "m": {
+    "29x2.25|Brown": [
+     "Y",
+     "115"
+    ],
+    "29x2.25|Black": [
+     "Y",
+     "115"
+    ],
+    "29x2.4|Brown": [
+     "Y",
+     "128"
+    ],
+    "29x2.4|Black": [
+     "Y",
+     "128"
+    ]
+   },
+   "n": "S"
+  },
+  "terreno-xc-trail": {
+   "m": {
+    "29x2.1|Black": [
+     "Y",
+     "115"
+    ],
+    "29x2.25|Black": [
+     "Y",
+     "115"
+    ],
+    "29x2.4|Brown": [
+     "Y",
+     "128"
+    ],
+    "29x2.4|Black": [
+     "Y",
+     "128"
+    ]
+   },
+   "n": "S"
+  },
+  "zaffiro-evo": {
+   "m": {
+    "700x23c|Black": [
+     "N",
+     "65"
+    ],
+    "700x25c|Black": [
+     "N",
+     "80"
+    ],
+    "700x25c|Tan": [
+     "N",
+     "80"
+    ],
+    "700x28c|Black": [
+     "Y",
+     "80"
+    ],
+    "700x28c|Tan": [
+     "Y",
+     "80"
+    ],
+    "700x30c|Black": [
+     "Y",
+     "92.5"
+    ],
+    "700x32c|Black": [
+     "Y",
+     "92.5"
+    ]
+   },
+   "n": ""
+  }
+ }
+}
