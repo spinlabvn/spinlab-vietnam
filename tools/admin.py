@@ -233,7 +233,7 @@ class Admin(serve.Handler):
                     return self._json(200, {'ok': True})
                 if p == '/api/settings':
                     d = jload('settings.json', {'note': 'Cài đặt chung của website.'})
-                    for k in ('show_prices', 'christmas'):
+                    for k in ('show_prices', 'christmas', 'tet'):
                         if k in req:
                             d[k] = bool(req[k])
                     jsave('settings.json', d)
