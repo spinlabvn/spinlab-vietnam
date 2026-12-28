@@ -76,7 +76,7 @@ body{{background-color:#FFFBF4;background-image:{PATTERN};background-size:220px 
 CSS_RX = re.compile(r'/\* Christmas \*/\n.*?@media \(prefers-reduced-motion:reduce\)\{[^\n]*\n', re.S)
 
 n = 0
-for f in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
+for f in sorted(glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, 'tools', 'hidden-pages', '*.html'))):   # hidden pages too, so they match when restored
     s = open(f, encoding='utf-8').read()
     if 'class="header"' not in s:
         continue
