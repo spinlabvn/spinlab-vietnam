@@ -236,6 +236,8 @@ class Admin(serve.Handler):
                     for k in ('show_prices', 'christmas', 'tet'):
                         if k in req:
                             d[k] = bool(req[k])
+                    if req.get('tet_style') in ('full', 'simple'):
+                        d['tet_style'] = req['tet_style']
                     jsave('settings.json', d)
                     return self._json(200, {'ok': True})
                 if p == '/api/upload':

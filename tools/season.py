@@ -3,6 +3,8 @@
   falling snow over the homepage slider and listing banners, and a snow edge on the footer.
 - "tet" (Lunar New Year): apricot (mai) and peach (đào) blossom pattern, red lanterns hanging under the header,
   falling blossoms over the slider and listing banners, and a red/gold cloud edge on the footer.
+  "tet_style": "simple" gives a lighter Tết look instead: the normal page background, a static row of mai and đào
+  blossoms under the header, a string of firecrackers (dây pháo) hanging at each side, and a red/gold line on the footer.
 Only one look is applied; "tet" wins if both are on.
 Idempotent; run before clean_urls.py:
     python3 tools/season.py
@@ -13,6 +15,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SET = json.load(open(os.path.join(ROOT, 'data', 'settings.json'), encoding='utf-8'))
 TET = SET.get('tet', False)
+SIMPLE = TET and SET.get('tet_style') == 'simple'
 ON = SET.get('christmas', False) and not TET
 
 
@@ -154,6 +157,42 @@ body{{background-color:#FFFAF0;background-image:{TET_PATTERN};background-size:26
 @keyframes tglow{{from{{opacity:.25}}to{{opacity:1}}}}
 @media (prefers-reduced-motion:reduce){{.header::before,.header::after,.hero::after,.list-hero::before{{animation:none}}}}
 '''
+
+
+def cracker(x, y, tilt):
+    """one red firecracker with gold bands and a short fuse, tilted a little off the cord"""
+    return (f"<g transform='rotate({tilt} {x} {y + 6})'><rect x='{x - 3.2}' y='{y}' width='6.4' height='12' rx='1.4' fill='{TRED}'/>"
+            f"<rect x='{x - 3.2}' y='{y + 1.6}' width='6.4' height='1.4' fill='{TGOLD}'/><rect x='{x - 3.2}' y='{y + 9}' width='6.4' height='1.4' fill='{TGOLD}'/>"
+            f"<rect x='{x - 1.6}' y='{y + 1}' width='1' height='10' fill='#fff' fill-opacity='.3'/></g>")
+
+
+def phao(n=8):
+    """dây pháo: red knot on top, firecrackers in pairs along a cord, gold tassel at the bottom"""
+    x, h = 14, 12 + n * 10 + 16
+    out = f"<line x1='{x}' y1='0' x2='{x}' y2='{h - 14}' stroke='#7A1A10' stroke-width='1.2'/>"
+    out += f"<path d='M{x} 6L{x - 7} 2L{x - 7} 10Z M{x} 6L{x + 7} 2L{x + 7} 10Z' fill='{TRED}'/><circle cx='{x}' cy='6' r='2.4' fill='{TGOLD}'/>"
+    for k in range(n):
+        y = 12 + k * 10
+        out += cracker(x - 4, y, -22) + cracker(x + 4, y + 4, 22)
+    yb = 12 + n * 10 + 2
+    out += f"<circle cx='{x}' cy='{yb}' r='2.6' fill='{TGOLD}'/><path d='M{x - 3} {yb + 2}L{x - 4} {h}M{x} {yb + 2}V{h}M{x + 3} {yb + 2}L{x + 4} {h}' stroke='{TGOLD}' stroke-width='1.2' stroke-linecap='round'/>"
+    return svg(28, h, out), h
+
+
+PHAO, PHAO_H = phao()
+GARLAND = svg(120, 18, "<path d='M0 4Q30 12 60 4Q90 12 120 4' stroke='#6B3E1E' stroke-width='1.2' fill='none'/>"
+              + blossom(16, 7, 6, MAI, 1, 10, '#B3121E') + blossom(46, 9, 5, DAO, 1, 40, '#B3121E') + blossom(76, 7, 6, MAI, 1, 25, '#B3121E')
+              + blossom(104, 8, 5, DAO, 1, 0, '#B3121E') + petal(31, 12, 2, '#4E8A3A', .9, 30) + petal(90, 12, 2, '#4E8A3A', .9, -30))
+
+TET_SIMPLE_CSS = f'''/* Tet */
+.header::before,.header::after{{content:"";position:absolute;left:0;right:0;pointer-events:none}}
+.header::after{{bottom:-16px;height:18px;background:{GARLAND} 0 0/120px 18px repeat-x}}
+.header::before{{top:100%;height:{PHAO_H * 1.3:.0f}px;background:{PHAO} left 2px top 0/{28 * 1.3:.0f}px {PHAO_H * 1.3:.0f}px no-repeat,{PHAO} right 2px top 0/{28 * 1.3:.0f}px {PHAO_H * 1.3:.0f}px no-repeat;transform-origin:50% 0;animation:tswing 2.8s ease-in-out infinite alternate}}
+@media (max-width:767px){{.header::before{{height:{PHAO_H * .8:.0f}px;background-size:{28 * .8:.0f}px {PHAO_H * .8:.0f}px;background-position:left 0 top 0,right 0 top 0}}}}
+.footer{{border-top:4px solid {TRED};box-shadow:inset 0 2px 0 {TGOLD}}}
+@keyframes tswing{{from{{transform:skewX(-2deg)}}to{{transform:skewX(2deg)}}}}
+@media (prefers-reduced-motion:reduce){{.header::before{{animation:none}}}}
+'''
 TET_RX = re.compile(r'/\* Tet \*/\n.*?@media \(prefers-reduced-motion:reduce\)\{[^\n]*\n', re.S)
 
 n = 0
@@ -163,8 +202,8 @@ for f in sorted(glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join
         continue
     t = TET_RX.sub('', CSS_RX.sub('', s))
     if ON or TET:
-        t = t.replace('</style>', (TET_CSS if TET else CSS) + '</style>', 1)
+        t = t.replace('</style>', ((TET_SIMPLE_CSS if SIMPLE else TET_CSS) if TET else CSS) + '</style>', 1)
     if t != s:
         open(f, 'w', encoding='utf-8').write(t)
         n += 1
-print(f'giao diện theo mùa: {"Tết" if TET else "Giáng sinh" if ON else "tắt"} — cập nhật {n} trang')
+print(f'giao diện theo mùa: {("Tết đơn giản" if SIMPLE else "Tết") if TET else "Giáng sinh" if ON else "tắt"} — cập nhật {n} trang')

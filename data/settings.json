@@ -1,6 +1,7 @@
 {
- "note": "Cài đặt chung của website (sửa trong trang quản lý). show_prices: false = ẩn toàn bộ giá bán lẻ, hiện \"Liên hệ\". christmas: true = bật giao diện Giáng sinh. tet: true = bật giao diện Tết (ưu tiên hơn Giáng sinh).",
+ "note": "Cài đặt chung của website (sửa trong trang quản lý). show_prices: false = ẩn toàn bộ giá bán lẻ, hiện \"Liên hệ\". christmas: true = bật giao diện Giáng sinh. tet: true = bật giao diện Tết (ưu tiên hơn Giáng sinh); tet_style: \"full\" = đầy đủ, \"simple\" = đơn giản (hoa mai, hoa đào, dây pháo).",
  "show_prices": true,
  "christmas": false,
- "tet": false
+ "tet": false,
+ "tet_style": "full"
 }
