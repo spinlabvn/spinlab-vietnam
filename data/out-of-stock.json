@@ -6,6 +6,10 @@
  "colors": {
   "story-continue-pro": [
    "silver"
+  ],
+  "story-basics-24": [
+   "blue",
+   "yellow"
   ]
  }
 }

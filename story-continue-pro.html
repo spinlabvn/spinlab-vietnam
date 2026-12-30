@@ -497,7 +497,10 @@ body.cmp-open .msg-fab{bottom:164px}
 .stock-note{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:#fde8e8;color:#b42318;font-weight:600;font-size:14px}
 .p-card .stock-out-card{position:absolute;bottom:10px;left:10px;z-index:2;padding:3px 10px;border-radius:99px;background:#b42318;color:#fff;font-size:12px;font-weight:700;pointer-events:none}
 .p-card.is-out .p-img img{opacity:.55}
-.size-opts label span .stock-out-tag{margin-left:6px;padding:0 6px;font-size:11px}
+.size-opts label.is-out span{color:#98a2b3;border-style:dashed;text-decoration:line-through;text-decoration-thickness:1px}
+.size-opts label.is-out input:checked+span{color:#fff;background:#98a2b3;border-color:#98a2b3}
+.stock-out-tag[hidden]{display:none}
+.buy legend .stock-out-tag{margin-left:6px;padding:0 8px;font-size:11px;letter-spacing:0;text-transform:none}
 /* Brand logos */
 .brand-logo{display:block;height:auto;width:min(calc(var(--lh,30px) * var(--wf,5)),calc(100cqi * var(--wf,5) / 6.5))}
 .brand-tile,.brand-menu a,.hub-logo .hi{container-type:inline-size}
@@ -894,7 +897,8 @@ body>main{flex:1 0 auto}
   const OUT = EN ? 'Out of stock' : 'Hết hàng';
   const NOTE = EN ? 'This size is out of stock — contact us to pre-order' : 'Mã này đang tạm hết hàng — liên hệ để đặt trước';
   const CNOTE = EN ? 'This colour is out of stock — contact us to pre-order' : 'Màu này đang tạm hết hàng — liên hệ để đặt trước';
-  const MAN = {"skus":["1111J40921411TG"],"colors":["silver"],"allOut":[]};
+  const ANOTE = EN ? 'This bike is out of stock — contact us to pre-order' : 'Xe đang tạm hết hàng — liên hệ để đặt trước';
+  const MAN = {"skus":["1111J40921411TG"],"colors":["silver"],"allOut":["story-basics-24"]};
   const KEY = 'spl-stock-out', TTL = 300e3;
   const load = async () => {
     try { const c = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (c && Date.now() - c.t < TTL) return c.out; } catch (_) {}
@@ -917,7 +921,9 @@ body>main{flex:1 0 auto}
     const price = document.querySelector('.buy .price-row');
     // Màu hết hàng (danh sách nhập tay)
     const cols = [...document.querySelectorAll('input[name="color"]')].filter((i) => MAN.colors.includes(i.value));
-    cols.forEach((i) => { const l = i.closest('label'), sp = l && (l.querySelector('span') || l); if (sp && !sp.querySelector('.stock-out-tag')) sp.appendChild(tag('stock-out-tag')); });
+    cols.forEach((i) => { const l = i.closest('label'); if (l) { l.classList.add('is-out'); l.title = OUT; } });
+    const allCols = document.querySelectorAll('input[name="color"]').length, allOut = cols.length > 0 && cols.length === allCols;
+    const leg = document.getElementById('color-name'), legTag = tag('stock-out-tag'); legTag.hidden = true; if (leg) leg.after(legTag);
     const colOut = () => { const i = document.querySelector('input[name="color"]:checked'); return !!i && MAN.colors.includes(i.value); };
     if (price && (rows.length || cols.length)) {
       const note = document.createElement('p'); note.className = 'stock-note'; note.hidden = true; note.textContent = NOTE;
@@ -929,7 +935,8 @@ body>main{flex:1 0 auto}
         const r = document.querySelector('.sku-table tbody tr.on[data-sku]'); if (r) return r.dataset.sku;
         return skus.length === 1 ? skus[0] : '';
       };
-      const upd = () => { const c = colOut(), t = c ? CNOTE : NOTE, h = !(c || isOut(cur()));
+      const upd = () => { const c = colOut(), t = c ? (allOut ? ANOTE : CNOTE) : NOTE, h = !(c || isOut(cur()));
+        if (legTag.hidden === c) legTag.hidden = !c;
         if (note.textContent !== t) note.textContent = t;   // write only on change: the observer below watches .buy
         if (note.hidden !== h) note.hidden = h; };
       upd();
