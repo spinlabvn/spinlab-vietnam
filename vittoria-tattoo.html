@@ -518,6 +518,13 @@ body>main{flex:1 0 auto}
 /* Header fit */
 @media (max-width:419px){.h-main{gap:8px}.h-main .logo{width:104px}.h-tools{gap:0}.lang{padding:0 6px}}
 @media (max-width:359px){.header .container{padding:0 12px}.h-main .logo{width:92px}}
+/* Live stock */
+.stock-out-tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:#fde8e8;color:#b42318;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:middle}
+.sku-table tr.is-out td{color:#98a2b3}
+.sku-table tr.is-out .stock-out-tag{color:#b42318}
+.stock-note{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:#fde8e8;color:#b42318;font-weight:600;font-size:14px}
+.p-card .stock-out-card{position:absolute;bottom:10px;left:10px;z-index:2;padding:3px 10px;border-radius:99px;background:#b42318;color:#fff;font-size:12px;font-weight:700;pointer-events:none}
+.p-card.is-out .p-img img{opacity:.55}
 /* Language switch */
 .lang a{padding:4px 2px;color:var(--muted)}
 .lang a[aria-current]{color:var(--text);font-weight:800}
@@ -909,6 +916,55 @@ body>main{flex:1 0 auto}
   }
   window.spinlabCompare={load,save,render};
   render();
+})();
+// Live stock: "Hết hàng" labels from kho.spinlab.vn (tools/stock_live.py)
+(() => {
+  const EN = (document.documentElement.lang || '').startsWith('en');
+  const OUT = EN ? 'Out of stock' : 'Hết hàng';
+  const NOTE = EN ? 'This size is out of stock — contact us to pre-order' : 'Mã này đang tạm hết hàng — liên hệ để đặt trước';
+  const KEY = 'spl-stock-out', TTL = 300e3;
+  const load = async () => {
+    try { const c = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (c && Date.now() - c.t < TTL) return c.out; } catch (_) {}
+    const r = await fetch('https://kho.spinlab.vn/api/public/stock', { cache: 'no-store' }); if (!r.ok) throw 0;
+    const out = (await r.json()).out || [];
+    try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), out })); } catch (_) {}
+    return out;
+  };
+  const PAGES = {"vittoria-tattoo":["11A00457"],"vittoria-terreno-xc":["11A00740","11A00739","11A00738","11A00737"],"vittoria-peyote":["11A00732","11A00731","11A00714","11A00713"],"vittoria-mezcal":["11A00729","11A00730","11A00711","11A00712"],"vittoria-barzo":["11A00736","11A00735","11A00734"],"vittoria-terreno-xc-trail":["11A00746","11A00747","11A00748"],"vittoria-peyote-xc-trail":["11A00750"],"vittoria-mazza":["11A00229","11A00230"],"vittoria-mazza-enduro":["11A00427","11A00429"],"vittoria-martello":["11A00785","11A00786","11A01142"]};
+  const pageOf = (href) => { try { return new URL(href, location.href).pathname.replace(/^\/(en\/)?/, '').replace(/\.html$/, '').replace(/\/$/, '') || 'index'; } catch (_) { return ''; } };
+  load().then((list) => {
+    const out = new Set(list.map((s) => s.toUpperCase()));
+    const isOut = (s) => out.has(String(s || '').trim().toUpperCase());
+    const tag = (cls) => { const b = document.createElement('span'); b.className = cls; b.textContent = OUT; return b; };
+    // Bảng mã sản phẩm
+    const rows = [...document.querySelectorAll('.sku-table tbody tr[data-sku]')];
+    rows.forEach((tr) => { if (!isOut(tr.dataset.sku)) return; tr.classList.add('is-out');
+      const td = [...tr.cells].find((c) => c.textContent.trim() === tr.dataset.sku) || tr.cells[0]; td.appendChild(tag('stock-out-tag')); });
+    // Mã đang chọn (dưới giá)
+    const price = document.querySelector('.buy .price-row');
+    if (price && rows.length) {
+      const note = document.createElement('p'); note.className = 'stock-note'; note.hidden = true; note.textContent = NOTE;
+      price.after(note);
+      const skus = [...new Set(rows.map((r) => r.dataset.sku))];
+      const cur = () => {
+        const z = document.getElementById('sz-sku'); if (z && z.textContent.trim() && z.textContent.trim() !== '—') return z.textContent.trim();
+        const i = document.querySelector('input[data-sku]:checked'); if (i) return i.dataset.sku;
+        const r = document.querySelector('.sku-table tbody tr.on[data-sku]'); if (r) return r.dataset.sku;
+        return skus.length === 1 ? skus[0] : '';
+      };
+      const upd = () => { note.hidden = !isOut(cur()); };
+      upd();
+      new MutationObserver(upd).observe(document.querySelector('.buy'), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'checked'] });
+      document.addEventListener('change', upd);
+    }
+    // Thẻ sản phẩm: hết hàng khi mọi mã của trang sản phẩm đều hết
+    document.querySelectorAll('.p-card').forEach((c) => {
+      const a = c.querySelector('a.stretch'); const skus = a && PAGES[pageOf(a.getAttribute('href'))];
+      if (!skus || !skus.every(isOut) || c.querySelector('.stock-out-card')) return;
+      c.classList.add('is-out');
+      const img = c.querySelector('.p-img'); if (img) { if (getComputedStyle(img).position === 'static') img.style.position = 'relative'; img.appendChild(tag('stock-out-card')); }
+    });
+  }).catch(() => {});
 })();
 </script>
 </body>
