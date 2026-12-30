@@ -478,6 +478,14 @@ body.cmp-open .msg-fab{bottom:164px}
 .p-img.tire>img.alt{padding:12px 14%}
 .p-img.part>img.alt{padding:12px 8%}
 @media (hover:hover){.p-card:hover .p-img>img.alt{opacity:1}.p-card:hover .p-img:has(>img.alt)>img:not(.alt){opacity:0}}
+/* Live stock */
+.stock-out-tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:#fde8e8;color:#b42318;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:middle}
+.sku-table tr.is-out td{color:#98a2b3}
+.sku-table tr.is-out .stock-out-tag{color:#b42318}
+.stock-note{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:#fde8e8;color:#b42318;font-weight:600;font-size:14px}
+.p-card .stock-out-card{position:absolute;bottom:10px;left:10px;z-index:2;padding:3px 10px;border-radius:99px;background:#b42318;color:#fff;font-size:12px;font-weight:700;pointer-events:none}
+.p-card.is-out .p-img img{opacity:.55}
+.size-opts label span .stock-out-tag{margin-left:6px;padding:0 6px;font-size:11px}
 /* Brand logos */
 .brand-logo{display:block;height:auto;width:min(calc(var(--lh,30px) * var(--wf,5)),calc(100cqi * var(--wf,5) / 6.5))}
 .brand-tile,.brand-menu a,.hub-logo .hi{container-type:inline-size}
@@ -494,13 +502,6 @@ body>main{flex:1 0 auto}
 /* Header fit */
 @media (max-width:419px){.h-main{gap:8px}.h-main .logo{width:104px}.h-tools{gap:0}.lang{padding:0 6px}}
 @media (max-width:359px){.header .container{padding:0 12px}.h-main .logo{width:92px}}
-/* Live stock */
-.stock-out-tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:#fde8e8;color:#b42318;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:middle}
-.sku-table tr.is-out td{color:#98a2b3}
-.sku-table tr.is-out .stock-out-tag{color:#b42318}
-.stock-note{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:#fde8e8;color:#b42318;font-weight:600;font-size:14px}
-.p-card .stock-out-card{position:absolute;bottom:10px;left:10px;z-index:2;padding:3px 10px;border-radius:99px;background:#b42318;color:#fff;font-size:12px;font-weight:700;pointer-events:none}
-.p-card.is-out .p-img img{opacity:.55}
 /* Language switch */
 .lang a{padding:4px 2px;color:var(--muted)}
 .lang a[aria-current]{color:var(--text);font-weight:800}
@@ -973,6 +974,8 @@ body>main{flex:1 0 auto}
   const EN = (document.documentElement.lang || '').startsWith('en');
   const OUT = EN ? 'Out of stock' : 'Hết hàng';
   const NOTE = EN ? 'This size is out of stock — contact us to pre-order' : 'Mã này đang tạm hết hàng — liên hệ để đặt trước';
+  const CNOTE = EN ? 'This colour is out of stock — contact us to pre-order' : 'Màu này đang tạm hết hàng — liên hệ để đặt trước';
+  const MAN = {"skus":["1111J40921411TG"],"colors":[],"allOut":[]};
   const KEY = 'spl-stock-out', TTL = 300e3;
   const load = async () => {
     try { const c = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (c && Date.now() - c.t < TTL) return c.out; } catch (_) {}
@@ -983,8 +986,8 @@ body>main{flex:1 0 auto}
   };
   const PAGES = {"vittoria-corsa-pro-limited":["11A00546","11A01261","11A01158","11A01159"],"vittoria-corsa-pro-speed":["11A00446","11A01147"],"vittoria-corsa-next":["11A00400","11A00401"],"vittoria-rubino":["11A00599"]};
   const pageOf = (href) => { try { return new URL(href, location.href).pathname.replace(/^\/(en\/)?/, '').replace(/\.html$/, '').replace(/\/$/, '') || 'index'; } catch (_) { return ''; } };
-  load().then((list) => {
-    const out = new Set(list.map((s) => s.toUpperCase()));
+  load().catch(() => []).then((list) => {
+    const out = new Set(list.concat(MAN.skus).map((s) => s.toUpperCase()));
     const isOut = (s) => out.has(String(s || '').trim().toUpperCase());
     const tag = (cls) => { const b = document.createElement('span'); b.className = cls; b.textContent = OUT; return b; };
     // Bảng mã sản phẩm
@@ -993,7 +996,11 @@ body>main{flex:1 0 auto}
       const td = [...tr.cells].find((c) => c.textContent.trim() === tr.dataset.sku) || tr.cells[0]; td.appendChild(tag('stock-out-tag')); });
     // Mã đang chọn (dưới giá)
     const price = document.querySelector('.buy .price-row');
-    if (price && rows.length) {
+    // Màu hết hàng (danh sách nhập tay)
+    const cols = [...document.querySelectorAll('input[name="color"]')].filter((i) => MAN.colors.includes(i.value));
+    cols.forEach((i) => { const l = i.closest('label'), sp = l && (l.querySelector('span') || l); if (sp && !sp.querySelector('.stock-out-tag')) sp.appendChild(tag('stock-out-tag')); });
+    const colOut = () => { const i = document.querySelector('input[name="color"]:checked'); return !!i && MAN.colors.includes(i.value); };
+    if (price && (rows.length || cols.length)) {
       const note = document.createElement('p'); note.className = 'stock-note'; note.hidden = true; note.textContent = NOTE;
       price.after(note);
       const skus = [...new Set(rows.map((r) => r.dataset.sku))];
@@ -1003,7 +1010,9 @@ body>main{flex:1 0 auto}
         const r = document.querySelector('.sku-table tbody tr.on[data-sku]'); if (r) return r.dataset.sku;
         return skus.length === 1 ? skus[0] : '';
       };
-      const upd = () => { note.hidden = !isOut(cur()); };
+      const upd = () => { const c = colOut(), t = c ? CNOTE : NOTE, h = !(c || isOut(cur()));
+        if (note.textContent !== t) note.textContent = t;   // write only on change: the observer below watches .buy
+        if (note.hidden !== h) note.hidden = h; };
       upd();
       new MutationObserver(upd).observe(document.querySelector('.buy'), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'checked'] });
       document.addEventListener('change', upd);
@@ -1011,7 +1020,8 @@ body>main{flex:1 0 auto}
     // Thẻ sản phẩm: hết hàng khi mọi mã của trang sản phẩm đều hết
     document.querySelectorAll('.p-card').forEach((c) => {
       const a = c.querySelector('a.stretch'); const skus = a && PAGES[pageOf(a.getAttribute('href'))];
-      if (!skus || !skus.every(isOut) || c.querySelector('.stock-out-card')) return;
+      const pg = a && pageOf(a.getAttribute('href'));
+      if (!(MAN.allOut.includes(pg) || (skus && skus.every(isOut))) || c.querySelector('.stock-out-card')) return;
       c.classList.add('is-out');
       const img = c.querySelector('.p-img'); if (img) { if (getComputedStyle(img).position === 'static') img.style.position = 'relative'; img.appendChild(tag('stock-out-card')); }
     });

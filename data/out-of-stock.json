@@ -1,0 +1,11 @@
+{
+ "note": "Hàng tạm hết nhập tay (ngoài danh sách tự động từ kho.spinlab.vn). skus: mã sản phẩm; colors: trang xe -> các màu hết hàng (giá trị màu trên trang). Xoá khỏi danh sách khi có hàng lại.",
+ "skus": [
+  "1111J40921411TG"
+ ],
+ "colors": {
+  "story-continue-pro": [
+   "silver"
+  ]
+ }
+}
