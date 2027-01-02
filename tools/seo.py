@@ -139,6 +139,9 @@ def process(rel, s):
     m = main.group(0) if main else s
     img = re.search(r'id="g-main"[^>]*src="([^"]+)"|src="([^"]+)"[^>]*id="g-main"', m)
     img = (img.group(1) or img.group(2)) if img else ''
+    if not img:  # share picture named by the page itself (homepage: its banners are too wide to share)
+        og = re.search(r'data-og="([^"]+)"', m)
+        img = og.group(1) if og else ''
     if not img:
         first = re.search(r'<img[^>]*src="((?:https?:)?//[^"]+|/?img/[^"]+)"', m)
         img = first.group(1) if first else LOGO

@@ -124,6 +124,14 @@ svg.i{width:22px;height:22px;flex:none}
 .btn-yellow:hover{background:#fff}
 .btn-outline{border-color:var(--text);color:var(--text);background:transparent}
 .btn-outline:hover{background:var(--text);color:#fff}
+/* Promo banners: the whole picture is the link. Heights keep the text, button and bottle inside the crop */
+.slide.slide-offer{min-height:0;height:max(min(110vw,420px),84vw)}
+.slide.slide-offer a{position:absolute;inset:0}
+.slide.slide-offer a:focus-visible{outline:3px solid #111;outline-offset:-6px}
+.hero:has(.slide.slide-offer) .slider-ui{bottom:6px}
+.hero:has(.slide.slide-offer) .dot::before{background:#fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.55)}
+@media (min-width:640px){.slide.slide-offer{height:max(min(36vw,520px),27.084vw)}}
+@media (min-width:640px) and (max-width:1100px){.hero:has(.slide-offer) .slider-ui{left:47%;right:12%;bottom:2px}}
 .slider-ui{position:absolute;left:0;right:0;bottom:16px;z-index:5;display:flex;justify-content:center;align-items:center;gap:8px}
 .dot{width:28px;height:28px;border:0;background:none;display:grid;place-items:center;padding:0}
 .dot::before{content:"";width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
@@ -579,40 +587,37 @@ body>main{flex:1 0 auto}
 
 <main id="main"><h1 class="sr-only" data-seo>Spinlab — Official distributor of Polygon bikes and Vittoria tyres</h1>
   <!-- HERO SLIDER -->
-  <section class="hero" aria-roledescription="carousel" aria-label="Featured banners">
+  <section class="hero" data-og="https://media.polygonbikes.com/wp-content/uploads/2026/01/22110900/plg-strattos-c-header.jpg" aria-roledescription="carousel" aria-label="Featured banners">
     <div class="slides">
-      <div class="slide dark active" role="group" aria-roledescription="slide" aria-label="1 / 3">
-        <img class="slide-photo" src="https://media.polygonbikes.com/wp-content/uploads/2026/01/22110900/plg-strattos-c-header.jpg" alt="Polygon Strattos C road bike" fetchpriority="high">
-        <div class="container slide-inner">
-          <div class="slide-copy">
-            <span class="kicker">New · Polygon Road</span>
-            <h2>Strattos C</h2>
-            <p>A carbon road bike for long days in the saddle. Now available at Spinlab.</p>
-            <a class="btn btn-light" href="#">Explore</a>
-          </div>
-        </div>
+      <div class="slide slide-offer active" role="group" aria-roledescription="slide" aria-label="1 / 5" style="background:#fdd752">
+        <a href="/en/tyres"><picture>
+          <source media="(max-width:639px)" srcset="/img/banner/vittoria-uu-dai-cap-lop-m-1000.jpg 1000w, /img/banner/vittoria-uu-dai-cap-lop-m-2000.jpg 2000w" sizes="135vw">
+          <img class="slide-photo" src="/img/banner/vittoria-uu-dai-cap-lop-1920.jpg" srcset="/img/banner/vittoria-uu-dai-cap-lop-1920.jpg 1920w, /img/banner/vittoria-uu-dai-cap-lop-3840.jpg 3840w" sizes="(min-width:1920px) 100vw, 135vw" alt="Buy a pair of Vittoria tyres, get a free bottle of Universal Sealant, for tubeless tyres and Air-Liner inserts, 1/1 – 31/1/2027" width="1920" height="520" fetchpriority="high">
+        </picture></a>
       </div>
-      <div class="slide dark" role="group" aria-roledescription="slide" aria-label="2 / 3">
-        <img class="slide-photo" src="https://vittoria.com/cdn/shop/files/Banner_HERO_Horizontal_3_69510693-5265-4d5e-95ae-4706d0cb7fdd.webp?width=1920" alt="Group of gravel riders on a dirt road with Vittoria tyres" style="object-position:70% 50%">
-        <div class="container slide-inner">
-          <div class="slide-copy">
-            <span class="kicker">Vittoria Tires</span>
-            <h2>Terreno gravel tyres</h2>
-            <p>Confident grip on gravel, dirt and every mixed surface.</p>
-            <a class="btn btn-light" href="/en/tyres">Shop Vittoria tyres</a>
-          </div>
-        </div>
+      <div class="slide slide-offer" role="group" aria-roledescription="slide" aria-label="2 / 5" style="background:#8e200a">
+        <a href="/en/corsa-pro"><picture>
+          <source media="(max-width:639px)" srcset="/img/banner/vittoria-uu-dai-corsa-pro-m-1000.jpg 1000w, /img/banner/vittoria-uu-dai-corsa-pro-m-2000.jpg 2000w" sizes="135vw">
+          <img class="slide-photo" src="/img/banner/vittoria-uu-dai-corsa-pro-1920.jpg" srcset="/img/banner/vittoria-uu-dai-corsa-pro-1920.jpg 1920w, /img/banner/vittoria-uu-dai-corsa-pro-3840.jpg 3840w" sizes="(min-width:1920px) 100vw, 135vw" alt="Buy a pair of Vittoria Corsa PRO tyres, get a free bottle of Universal Sealant, 1/1 – 31/1/2027" width="1920" height="520" fetchpriority="low">
+        </picture></a>
       </div>
-      <div class="slide dark" role="group" aria-roledescription="slide" aria-label="3 / 3">
-        <img class="slide-photo" src="https://media.polygonbikes.com/wp-content/uploads/2024/11/15080846/design-asset-product-highlight-website-polygon-siskiu-t-3.jpg" alt="Polygon Siskiu T mountain bike on a forest trail" style="object-position:60% 50%">
-        <div class="container slide-inner">
-          <div class="slide-copy">
-            <span class="kicker">Polygon Mountain</span>
-            <h2>Siskiu T</h2>
-            <p>Full-suspension mountain bikes for trails, mountain passes and weekend adventures.</p>
-            <a class="btn btn-light" href="/en/mountain-bikes">Explore MTB</a>
-          </div>
-        </div>
+      <div class="slide slide-offer" role="group" aria-roledescription="slide" aria-label="3 / 5" style="background:#fdd752">
+        <a href="/en/tyres#gravel"><picture>
+          <source media="(max-width:639px)" srcset="/img/banner/vittoria-uu-dai-lop-gravel-m-1000.jpg 1000w, /img/banner/vittoria-uu-dai-lop-gravel-m-2000.jpg 2000w" sizes="135vw">
+          <img class="slide-photo" src="/img/banner/vittoria-uu-dai-lop-gravel-1920.jpg" srcset="/img/banner/vittoria-uu-dai-lop-gravel-1920.jpg 1920w, /img/banner/vittoria-uu-dai-lop-gravel-3840.jpg 3840w" sizes="(min-width:1920px) 100vw, 135vw" alt="Buy a pair of Vittoria Terreno gravel tyres, get a free bottle of Universal Sealant, 1/1 – 31/1/2027" width="1920" height="520" fetchpriority="low">
+        </picture></a>
+      </div>
+      <div class="slide slide-offer" role="group" aria-roledescription="slide" aria-label="4 / 5" style="background:#fdfaee">
+        <a href="/en/tyres#mtb"><picture>
+          <source media="(max-width:639px)" srcset="/img/banner/vittoria-uu-dai-lop-mtb-m-1000.jpg 1000w, /img/banner/vittoria-uu-dai-lop-mtb-m-2000.jpg 2000w" sizes="135vw">
+          <img class="slide-photo" src="/img/banner/vittoria-uu-dai-lop-mtb-1920.jpg" srcset="/img/banner/vittoria-uu-dai-lop-mtb-1920.jpg 1920w, /img/banner/vittoria-uu-dai-lop-mtb-3840.jpg 3840w" sizes="(min-width:1920px) 100vw, 135vw" alt="Buy a pair of Vittoria MTB tyres, get a free bottle of Universal Sealant, 1/1 – 31/1/2027" width="1920" height="520" fetchpriority="low">
+        </picture></a>
+      </div>
+      <div class="slide slide-offer" role="group" aria-roledescription="slide" aria-label="5 / 5" style="background:#8e200a">
+        <a href="/en/tubeless#air-liner"><picture>
+          <source media="(max-width:639px)" srcset="/img/banner/vittoria-uu-dai-air-liner-m-1000.jpg 1000w, /img/banner/vittoria-uu-dai-air-liner-m-2000.jpg 2000w" sizes="135vw">
+          <img class="slide-photo" src="/img/banner/vittoria-uu-dai-air-liner-1920.jpg" srcset="/img/banner/vittoria-uu-dai-air-liner-1920.jpg 1920w, /img/banner/vittoria-uu-dai-air-liner-3840.jpg 3840w" sizes="(min-width:1920px) 100vw, 135vw" alt="Buy a pair of Vittoria Air-Liner inserts, get a free bottle of Universal Sealant, 1/1 – 31/1/2027" width="1920" height="520" fetchpriority="low">
+        </picture></a>
       </div>
     </div>
     <button class="arrow-btn prev" aria-label="Previous banner"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button>
@@ -621,6 +626,8 @@ body>main{flex:1 0 auto}
       <button class="dot" aria-label="Banner 1" aria-current="true"></button>
       <button class="dot" aria-label="Banner 2" aria-current="false"></button>
       <button class="dot" aria-label="Banner 3" aria-current="false"></button>
+      <button class="dot" aria-label="Banner 4" aria-current="false"></button>
+      <button class="dot" aria-label="Banner 5" aria-current="false"></button>
       <button class="pause" aria-label="Pause banner autoplay"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
     </div>
   </section>
